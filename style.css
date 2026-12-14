@@ -87,7 +87,7 @@ h2 {
 h3 { font: 12px var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 12px; font-weight: 400; }
 
 /* projeler */
-.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.projects { align-items: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .project { background: var(--panel); border: 1px solid var(--rule); display: flex; flex-direction: column; transition: border-color .15s; }
 .project:hover { border-color: var(--amber-dim); }
 .project img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-bottom: 1px solid var(--rule); filter: saturate(.85); }
@@ -107,6 +107,7 @@ h3 { font: 12px var(--mono); color: var(--dim); text-transform: uppercase; lette
 .awards .y { font: 13px var(--mono); color: var(--amber); padding-top: 3px; white-space: nowrap; }
 .awards .t { color: var(--head); }
 .awards .r { font-size: 14.5px; }
+.awards .note { font-size: 13px; color: var(--dim); font-style: italic; margin-top: 2px; }
 .awards .certs { margin-top: 4px; font: 12px var(--mono); color: var(--dim); }
 .awards .certs a { color: var(--amber); text-decoration: none; }
 .awards .certs a:hover { text-decoration: underline; }

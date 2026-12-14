@@ -154,7 +154,15 @@
 
     footer { text-align: center; padding: 40px 16px; color: var(--bg); font-size: 13px; }
 
+    .tl-hint { display: none; font-size: 12px; color: var(--dim); padding: 6px 14px 0; }
     @media (max-width: 700px) {
+      .tl-hint { display: block; }
+      .trophybar { flex-wrap: wrap; }
+      #p-teams table thead { display: none; }
+      #p-teams table, #p-teams tbody, #p-teams tr, #p-teams td { display: block; width: 100%; }
+      #p-teams tr { padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+      #p-teams td { padding: 2px 0; border: 0; }
+      #p-teams td.hide-sm { display: block; color: var(--dim); font-size: 13px; }
       .player { grid-template-columns: 1fr; }
       .pic { min-height: 110px; }
       .hide-sm { display: none; }
@@ -217,6 +225,7 @@
       </h2>
       <div class="box">
         <div class="tl-years" id="tl-years"></div>
+        <div class="tl-hint" data-i18n="scrollHint"></div>
         <div class="tl-wrap"><div class="tl" id="timeline"></div></div>
         <div class="tl-legend" id="legend"></div>
       </div>
@@ -263,14 +272,14 @@
             teamsN: "Teams", comps: "Competitions", yearsSince: (y) => `Years competing (since ${y})`, sTeams: "Teams", sAll: "Teams + projects",
             period: "Time period", team: "Team", role: "Role", trophies: "Awards", project: "Project", desc: "Description",
             place: "Result", event: "Event", year: "Year", finalist: "FINALIST", award: "AWARD", present: "Present", cert: "Certificate", certs: "Certificates",
-            finals: "TEKNOFEST finals", awards: "awards", lTeam: "Team", lProj: "Project", lAward: "Award", lFinal: "Final", today: "Today", other: "Other", allYears: "All years", finalWeek: "Final week" },
+            finals: "TEKNOFEST finals", awards: "awards", lTeam: "Team", lProj: "Project", lAward: "Award", lFinal: "Final", today: "Today", other: "Other", allYears: "All years", finalWeek: "Final week", projectWord: "project", scrollHint: "← swipe to see all years →" },
       tr: { vPortfolio: "Portfolyo", vProfile: "Profil", engineer: "Öğrenci", tInfo: "Genel", tTeams: "Takımlar", tProjects: "Projeler", tAchievements: "Başarılar",
             about: "Hakkımda", skills: "Yetenekler", contact: "İletişim", currentTeam: "Mevcut takımlar", uni: "Üniversite", field: "Alan",
             teamStats: () => "Takım istatistikleri", timeline: () => "Zaman çizelgesi", breakdown: () => "Takım geçmişi",
             teamsN: "Takım", comps: "Farklı yarışma", yearsSince: (y) => `Yıldır yarışıyor (${y}'den beri)`, sTeams: "Takımlar", sAll: "Takımlar + projeler",
             period: "Dönem", team: "Takım", role: "Rol", trophies: "Ödüller", project: "Proje", desc: "Açıklama",
             place: "Derece", event: "Yarışma", year: "Yıl", finalist: "FİNALİST", award: "ÖDÜL", present: "Bugün", cert: "Sertifika", certs: "Sertifikalar",
-            finals: "TEKNOFEST finali", awards: "ödül", lTeam: "Takım", lProj: "Proje", lAward: "Ödül", lFinal: "Final", today: "Bugün", other: "Diğer", allYears: "Tüm yıllar", finalWeek: "Final haftası" },
+            finals: "TEKNOFEST finali", awards: "ödül", lTeam: "Takım", lProj: "Proje", lAward: "Ödül", lFinal: "Final", today: "Bugün", other: "Diğer", allYears: "Tüm yıllar", finalWeek: "Final haftası", projectWord: "proje", scrollHint: "← tüm yılları görmek için kaydır →" },
     };
     const S = window.SITE;
     const $ = (id) => document.getElementById(id);
@@ -280,6 +289,12 @@
     const t = (o) => (o && typeof o === "object" ? o[lang] ?? o.en : o ?? "");
     const CUP = (c) => `<svg viewBox="0 0 24 24" fill="${c}"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z"/></svg>`;
 
+    const studyYear = () => {
+      if (!S.studyStart) return "";
+      const [y, m] = S.studyStart.split("-").map(Number), d = new Date();
+      const n = d.getFullYear() - y + (d.getMonth() + 1 >= m ? 1 : 0);
+      return lang === "tr" ? ` · ${n}. sınıf` : ` · ${n}${({ 1: "st", 2: "nd", 3: "rd" })[n] || "th"} year`;
+    };
     const isFinal = (a) => /finalist/i.test(a.result.en);
     const awardCount = (a) => isFinal(a) ? 0 : (a.count || 1);
     const finalsCount = S.achievements.reduce((n, a) => n + (isFinal(a) ? (a.certificates?.length || 1) : 0), 0);
@@ -312,17 +327,17 @@
       $("rows").innerHTML = `
         <div><dt>${L.currentTeam}</dt><dd>${current.map((x) => `${logo(x)}${esc(x.display || x.name)}`).join("&nbsp;&nbsp;")}</dd></div>
         <div><dt>${L.uni}</dt><dd>${esc(t(uni.value))}</dd></div>
-        <div><dt>${L.field}</dt><dd>${esc(t(S.role))}</dd></div>`;
+        <div><dt>${L.field}</dt><dd>${esc(t(S.role) + studyYear())}</dd></div>`;
 
       const tub = S.achievements.find((a) => /TÜBİTAK/.test(a.title.en) && /2nd/.test(a.result.en));
       $("trophybar").innerHTML = `
-        ${tub ? `<span class="tro" data-tip="${esc(t(tub.title))}">${CUP("var(--silver)")}<b>2nd</b> TÜBİTAK</span>` : ""}
+        ${tub ? `<span class="tro" data-tip="${esc(t(tub.title))}">${CUP("var(--silver)")}<b>${lang === "tr" ? "2." : "2nd"}</b> TÜBİTAK</span>` : ""}
         <span class="tro">${CUP("var(--gold)")}<b>${awardsTotal}</b> ${L.awards}</span>
         <span class="tro">${CUP("var(--accent)")}<b>${finalsCount}</b> ${L.finals}</span>`;
 
       // takım istatistikleri
       $("team-stats-title").textContent = L.teamStats(S.name.split(" ")[0]);
-      const comps = new Set(S.achievements.map((a) => a.series || a.title.en)).size;
+      const comps = new Set(S.achievements.map((a) => a.series || a.project || a.title.en)).size;
       const sinceY = Math.min(...teams.map((x) => +x.start.slice(0, 4)));
       $("teamstats").innerHTML = [[teams.length, L.teamsN], [comps, L.comps], [NOW.getFullYear() - sinceY + 1, L.yearsSince(sinceY)]]
         .map(([v, k]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
@@ -340,7 +355,7 @@
 
       $("project-rows").innerHTML = [...S.projects].sort((a, b) => (b.start || "").localeCompare(a.start || "")).map((p) => `
         <tr><td class="y">${p.start ? `${fmt(p.start)} –<br>${fmt(p.end)}` : ""}</td>
-        <td><div class="ev">${esc(t(p.title))}</div>${p.subtitle ? `<div class="sub">${esc(t(p.subtitle))}</div>` : ""}${p.role ? `<div class="sub">${esc(t(p.role))}</div>` : ""}<div class="tags">${(p.tags || []).map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+        <td><div class="ev">${esc(t(p.title))}</div>${p.subtitle ? `<div class="sub">${esc(t(p.subtitle))}</div>` : ""}${p.role ? `<div class="sub">${esc(t(p.role))}</div>` : ""}<div class="tags">${(p.tags || []).map((x) => `<span>${esc(t(x))}</span>`).join("")}</div>
           ${p.links ? `<div class="plinks">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))} ↗</a>`).join("")}</div>` : ""}</td>
         <td class="hide-sm">${esc(t(p.description))}</td></tr>`).join("");
 
@@ -349,9 +364,9 @@
         const cls = rank === "1" ? "gold" : rank === "2" ? "silver" : isFinal(a) ? "fin" : "award";
         const label = rank ? (lang === "tr" ? rank + "." : rank + ({ 1: "ST", 2: "ND", 3: "RD" })[rank]) : isFinal(a) ? L.finalist : L.award;
         return `<tr><td><span class="place ${cls}">${label}</span></td>
-        <td><div class="ev">${esc(t(a.title))}</div><div class="sub">${esc(t(a.result))}</div>
+        <td><div class="ev">${esc(t(a.title))}</div><div class="sub">${esc(t(a.result))}</div>${a.note ? `<div class="sub" style="font-style:italic">${esc(t(a.note))}</div>` : ""}
           ${a.certificates ? `<div class="certs">${a.certificates.length > 1 ? L.certs : L.cert}: ${a.certificates.map((c) => `<a href="${esc(c.file)}" target="_blank" rel="noopener">${esc(c.year)}</a>`).join(" | ")}</div>` : ""}</td>
-        <td class="hide-sm" style="white-space:nowrap">${a.team && teamOf(a.team) ? logo(teamOf(a.team)) : ""}${esc(a.team || "—")}</td><td class="y">${esc(a.year)}</td></tr>`;
+        <td class="hide-sm" style="white-space:nowrap">${a.team && teamOf(a.team) ? logo(teamOf(a.team)) : ""}${esc(a.team || (a.project ? `${a.project} (${L.projectWord})` : "—"))}</td><td class="y">${esc(a.year)}</td></tr>`;
       }).join("");
 
       $("skills").innerHTML = S.skills.map((s) => `<div><dt>${esc(t(s.group))}</dt><dd>${esc(t(s.items))}</dd></div>`).join("");
@@ -447,6 +462,18 @@
         } else if (it.kind === "proj") {
           if (it.first) cls += " first";
           const segs = it.events ? it.events.map((e) => [e.from, e.to, t(e.label)]) : [[it.start + "-01", it.end ? it.end + "-28" : NOW.toISOString().slice(0, 10), ""]];
+          // projeye bağlı başarılar (ör. TÜBİTAK → TOLGA): final haftası + kupalar
+          const linked = S.achievements.filter((a) => a.project && a.project === it.label);
+          const awards = linked.filter((a) => a.date).map((a) => ({ a, d: ymd(a.date), used: false }));
+          linked.forEach((a) => (a.events || []).forEach((e) => {
+            const f0 = ymd(e.final[0]), f1 = ymd(e.final[1]) + 1 / 365;
+            if (!inView(f0, f1)) return;
+            const aw = awards.find((w) => !w.used && Math.abs(w.d - f1) < 10 / 365);
+            if (aw) aw.used = true;
+            track += `<span class="tl-final" style="left:${x(f0)}%;width:${Math.max(x(f1) - x(f0), .4)}%"></span>`;
+            pts.push({ pos: x(f1), gold: !!aw, tip: `${t(a.title)}\n${L.finalWeek}: ${fmtRange(e.final[0], e.final[1])}` + (aw ? `\n🏆 ${t(aw.a.result)}` : "") });
+          }));
+          awards.filter((w) => !w.used && inView(w.d, w.d)).forEach((w) => pts.push({ pos: x(w.d), gold: true, tip: `${t(w.a.title)}\n${fmtDay(w.a.date)}\n🏆 ${t(w.a.result)}` }));
           segs.forEach(([f, to, lab]) => {
             const a = ymd(f), b = ymd(to) + 1 / 365;
             if (inView(a, b)) track += `<span class="tl-seg" style="left:${x(a)}%;width:${Math.max(x(b) - x(a), 1)}%" data-tip="${esc(`${it.label}${lab ? " · " + lab : ""}\n${fmtRange(f, to)}`)}"></span>`;

@@ -2,7 +2,6 @@
  * SİTE İÇERİĞİ — sadece bu dosyayı düzenlemen yeterli.
  * Her metnin "en" (İngilizce, varsayılan) ve "tr" (Türkçe) hali var.
  * Sadece tek dilde yazarsan (ör. title: "allwrap") iki dilde de aynısı görünür.
-      role: { en: "Solo developer", tr: "Tek geliştirici" },
  *
  * Yeni proje / başarı / ilgi alanı eklemek: ilgili listede bir bloğu kopyala-yapıştır, düzenle.
  *   image -> src/ klasörüne koyduğun resmin yolu (yoksa satırı sil)
@@ -19,6 +18,8 @@ window.SITE = {
     en: "Electrical & Electronics Engineering student",
     tr: "Elektrik-Elektronik Mühendisliği öğrencisi",
   },
+  // Üniversiteye başlangıç (sınıf her Eylül'de otomatik artar)
+  studyStart: "2025-09",
 
   // Başlık bloğundaki kısa bilgiler
   facts: [
@@ -43,8 +44,8 @@ window.SITE = {
         { label: "DEÜ EFES-2026", from: "2026-05-16", to: "2026-05-21" },
       ],
       description: {
-        en: "A fully autonomous UAV that navigates with only its camera and AI — no GPS, GNSS or RF — so it keeps working under electronic warfare. I designed the flight controller board and its firmware, and worked with the team on the mission software and route algorithms. Built for TÜBİTAK 2204-A (1st in Ankara region, 2nd in Turkey, 2024); for DEÜ EFES-2026 I revised it as TOLGA, changing the methods and software behind the route algorithms to make them more accurate.",
-        tr: "GPS, GNSS ve RF kullanmadan yalnızca kamera ve yapay zekâ ile seyrüsefer yapan, elektronik harpten etkilenmeyen tam otonom İHA. Uçuş kontrol kartını ve yazılımını ben tasarladım; görev yazılımı ve rota algoritmalarında takımla birlikte çalıştım. TÜBİTAK 2204-A için geliştirildi (2024, Ankara Bölge 1.'si ve Türkiye 2.'si); DEÜ EFES-2026 için TOLGA adıyla revize ederek rota algoritmalarındaki yöntemleri ve yazılımları daha iyi sonuç verecek şekilde değiştirdim.",
+        en: "A fully autonomous UAV that navigates with only its camera and AI — no GPS, GNSS or RF — so electronic warfare can't stop it. I designed the flight controller board and its firmware, and worked with the team on the mission software and route algorithms. Built for TÜBİTAK 2204-A (1st in Ankara region, 2nd in Turkey, 2024); for the EFES-2026 defense technologies competition (Dokuz Eylül University) I revised it as TOLGA, changing the methods and software behind the route algorithms to make them more accurate.",
+        tr: "GPS, GNSS ve RF kullanmadan yalnızca kamera ve yapay zekâ ile seyrüsefer yapan, elektronik harpten etkilenmeyen tam otonom İHA. Uçuş kontrol kartını ve yazılımını ben tasarladım; görev yazılımı ve rota algoritmalarında takımla birlikte çalıştım. TÜBİTAK 2204-A için geliştirildi (2024, Ankara Bölge 1.'si ve Türkiye 2.'si); EFES-2026 Savunma Teknolojileri Yarışması (Dokuz Eylül Üniversitesi) için TOLGA adıyla revize ederek rota algoritmalarındaki yöntemleri ve yazılımları daha iyi sonuç verecek şekilde değiştirdim.",
       },
       image: "src/mission_planner.png",
       tags: ["ESP32", "EasyEDA", "C++", "OpenCV", "YOLO", "Jetson AGX Xavier", "Isaac Sim"],
@@ -62,17 +63,18 @@ window.SITE = {
         tr: "Aracın gömülü yazılımını, PCB'lerini ve genel elektroniğini, telemetri sistemini yaptım; Teensy 4.1 ve ESP32 bir arada çalışıyor. 2023, 2025 ve 2026'da takımın pilotuydum. 4 kez finalist, 4 özel ödül.",
       },
       image: "src/gacakart.jpg",
-      tags: ["Teensy 4.1", "ESP32", "PCB", "Telemetry"],
+      tags: ["Teensy 4.1", "ESP32", "PCB", { en: "Telemetry", tr: "Telemetri" }],
     },
     {
       title: { en: "O GACA — Robotaxi", tr: "O GACA — Robotaksi" },
+      image: "src/o_gaca_robotaksi.jpg",
       role: { en: "Embedded software · PCB · lane tracking", tr: "Gömülü yazılım · PCB · şerit takibi" },
       start: "2022-01", end: "2026-09",
       description: {
         en: "Original autonomous car: I did the embedded software and PCB design on ESP32, plus the lane tracking and decision-making algorithms. Five-time finalist as a high school team competing against universities; Best Team Spirit Award in 2026.",
         tr: "Özgün otonom araç: ESP32 ile gömülü yazılımı ve PCB tasarımını, şerit takibi ve karar algoritmasını yaptım. Üniversitelerle yarışan bir lise takımı olarak 5 kez finalist; 2026'da En İyi Takım Ruhu Ödülü.",
       },
-      tags: ["ESP32", "PCB", "OpenCV", "Lane tracking", "Isaac Sim"],
+      tags: ["ESP32", "PCB", "OpenCV", { en: "Lane tracking", tr: "Şerit takibi" }, "Isaac Sim"],
     },
     {
       title: { en: "SUBÜ EBABİL — Swarm UAV", tr: "SUBÜ EBABİL — Sürü İHA" },
@@ -92,10 +94,12 @@ window.SITE = {
         en: "Industrial robotics team. I wrote the embedded software on STM32. TEKNOFEST 2026 Robotics in Industry finalist.",
         tr: "Endüstriyel robotik takımı. STM32 ile gömülü yazılımı yazdım. TEKNOFEST 2026 Sanayide Robotik Uygulamalar finalisti.",
       },
-      tags: ["STM32", "Embedded C"],
+      tags: ["STM32", { en: "Embedded C", tr: "Gömülü C" }],
     },
     {
       title: "allwrap",
+      image: "src/allwrap.webp",
+      role: { en: "Solo developer", tr: "Tek geliştirici" },
       start: "2026-12",
       description: {
         en: "A music statistics platform like stats.fm, but across platforms — YouTube Music, YouTube and Spotify — with very detailed stats.",
@@ -121,6 +125,7 @@ window.SITE = {
 
   // Eskiden yeniye sıralı; yeni başarıyı en alta ekle.
   // team: hangi takımla (isteğe bağlı) · certificates: sertifika PDF'leri (src/certs/ içinde)
+  // project: takım dışı başarılar için ilgili proje (çizelgede o projenin satırında görünür)
   // series: zaman çizelgesinde aynı satıra düşecek yarışma (robotaxi, ec, ...)
   // events: her yılın finali — final: [ilk gün, son gün]
   // date: ödülün tarihi (çizelgedeki altın kupa) · her ödül ayrı satır, aynı yarışmanın finalistlikleri tek satır
@@ -172,16 +177,15 @@ window.SITE = {
       year: "2024",
       title: { en: "TÜBİTAK 2204-A — Ankara Regional Exhibition", tr: "TÜBİTAK 2204-A — Ankara Bölge Sergisi" },
       result: { en: "1st in Ankara region · Technological Design", tr: "Ankara Bölge 1.'si · Teknolojik Tasarım" },
-      team: "THE GACA",
-      series: "tubitak",
+      project: "TOLGA",
       date: "2024-03-07",
     },
     {
       year: "2024",
       title: { en: "TÜBİTAK 2204-A — National Final", tr: "TÜBİTAK 2204-A — Türkiye Finali" },
       result: { en: "2nd in Turkey · Technological Design", tr: "Türkiye 2.'si · Teknolojik Tasarım" },
-      team: "THE GACA",
-      series: "tubitak",
+      certificates: [{ year: "2024", file: "src/certs/tubitak_2204a_2024.pdf" }],
+      project: "TOLGA",
       events: [{ year: "2024", final: ["2024-05-26", "2024-05-30"] }],
       date: "2024-05-30",
     },
@@ -242,6 +246,7 @@ window.SITE = {
     {
       year: "2026",
       title: { en: "TEKNOFEST International EV Races — Electromobile", tr: "TEKNOFEST Uluslararası Elektrikli Araç Yarışları — Elektromobil" },
+      note: { en: "From 2026 the Efficiency Challenge high school and international categories were merged into this race.", tr: "2026'dan itibaren Efficiency Challenge'ın lise ve uluslararası kategorileri bu yarışta birleşti." },
       result: { en: "Finalist · driver", tr: "Finalist · pilot" },
       team: "THE GACA",
       certificates: [{ year: "2026", file: "src/certs/65088703645506.pdf" }],
@@ -271,7 +276,7 @@ window.SITE = {
   links: [
     { label: "GitHub", url: "https://github.com/redensy" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/omerelikalfa" },
-    { label: "E-mail", url: "mailto:omerelikalfa078@gmail.com" },
+    { label: "omerelikalfa078@gmail.com", url: "mailto:omerelikalfa078@gmail.com" },
   ],
 
   // Gizli söz — sayfada görünmez, sadece seçilince belli olur.
