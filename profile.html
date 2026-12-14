@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ömer Elikalfa — Profile</title>
+  <meta name="description" content="Electrical &amp; Electronics Engineering student at Sakarya University of Applied Sciences. Embedded systems, autonomous vehicles and UAVs — TÜBİTAK 2204-A 2nd in Turkey, 12 TEKNOFEST finals.">
+  <link rel="canonical" href="https://redensy.github.io/profile.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ömer Elikalfa">
+  <meta property="og:title" content="Ömer Elikalfa — Profile">
+  <meta property="og:description" content="Electrical &amp; Electronics Engineering student at Sakarya University of Applied Sciences. Embedded systems, autonomous vehicles and UAVs — TÜBİTAK 2204-A 2nd in Turkey, 12 TEKNOFEST finals.">
+  <meta property="og:url" content="https://redensy.github.io/profile.html">
+  <meta property="og:image" content="https://redensy.github.io/src/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://redensy.github.io/src/og-image.png">
+  <link rel="icon" href="src/redensy_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1d222b; --panel: #2b313c; --panel2: #353c49; --rule: #3e4553;
+      --text: #b3bac6; --dim: #7c8596; --head: #eef1f6;
+      --accent: #5aa5ff; --gold: #f2b83b; --silver: #cfd5df; --win: #4cc38a;
+      --team: #5aa5ff; --proj: #b18cff;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    h1, h2, h3 { text-wrap: balance; } p, td, dd { text-wrap: pretty; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Chakra Petch", sans-serif; }
+    a { color: inherit; }
+
+    .top { background: #171b22; border-bottom: 1px solid var(--rule); }
+    .bar { max-width: 1000px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--head); text-decoration: none; font-weight: 700; }
+    .brand img { height: 24px; }
+    .views { display: flex; background: var(--panel); border-radius: 4px; padding: 3px; }
+    .views a { padding: 4px 12px; border-radius: 3px; font-size: 14px; text-decoration: none; color: var(--dim); }
+    .views a.on { background: var(--panel2); color: var(--head); }
+    .lang { font: 500 12px var(--mono); color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 8px; cursor: pointer; margin-left: 10px; }
+
+    main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+    .box { background: var(--panel); border-radius: 4px; }
+    h2.title { margin: 26px 0 10px; color: var(--head); font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+
+    /* oyuncu kartı */
+    .player { display: grid; grid-template-columns: 160px 1fr; overflow: hidden; }
+    .pic { background: linear-gradient(170deg, #2f4f66, #1b2430); position: relative; display: grid; place-items: center; min-height: 190px; }
+    .pic img { width: 96px; }
+    .pic .tagp { position: absolute; top: 0; left: 0; background: var(--panel2); font-size: 12px; padding: 2px 8px; border-bottom-right-radius: 4px; }
+    .info { padding: 16px 20px; }
+    .nick { margin: 0; color: var(--head); font-size: 32px; line-height: 1.1; font-weight: 700; }
+    .real { margin: 2px 0 12px; font-size: 14px; color: var(--dim); display: flex; gap: 8px; align-items: center; }
+    .flag { width: 21px; height: 14px; border-radius: 2px; flex: none; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+    .rows div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+    .rows div:last-child { border-bottom: 0; }
+    .rows dt { color: var(--head); font-weight: 600; }
+    .rows dd { margin: 0; text-align: right; }
+    .trophybar { grid-column: 1 / -1; display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--rule); background: #262c36; overflow-x: auto; }
+    .tro { position: relative; flex: none; display: flex; align-items: center; gap: 6px; background: var(--panel2); border-radius: 3px; padding: 4px 10px 4px 8px; font-size: 13px; white-space: nowrap; }
+    .tro svg { width: 18px; height: 18px; }
+    .tro b { font-family: var(--mono); color: var(--head); }
+
+    /* sekmeler */
+    .tabs { display: flex; margin-top: 16px; overflow-x: auto; }
+    .tabs button { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--dim); font: 600 15px "Chakra Petch", sans-serif; padding: 14px 12px; cursor: pointer; white-space: nowrap; }
+    .tabs button:hover { color: var(--text); }
+    .tabs button.on { color: var(--head); border-bottom-color: var(--accent); }
+    .pane { display: none; } .pane.on { display: block; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .stat { padding: 14px; text-align: center; border-right: 1px solid var(--rule); }
+    .stat:last-child { border-right: 0; }
+    .stat b { display: block; font: 600 22px var(--mono); color: var(--head); }
+    .stat span { font-size: 13px; color: var(--dim); }
+
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 13px; font-weight: 600; color: var(--dim); padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #2f3541; }
+    .y { font-family: var(--mono); font-size: 13px; color: var(--dim); white-space: nowrap; }
+    .ev { color: var(--head); }
+    .sub { font-size: 13px; color: var(--dim); }
+    .logo { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--panel2); font: 700 10px var(--mono); color: var(--head); vertical-align: -5px; margin-right: 8px; }
+    .logo.img { background: #fff; object-fit: contain; padding: 2px; }
+    .tl-bar img.logo { width: 16px; height: 16px; margin-right: 6px; vertical-align: 0; padding: 1px; }
+    .now { font: 11px var(--mono); color: var(--win); margin-left: 6px; }
+    .place { display: inline-block; min-width: 76px; text-align: center; font: 600 11px var(--mono); padding: 3px 6px; border-radius: 3px; background: var(--panel2); white-space: nowrap; }
+    .place.silver { color: var(--silver); background: rgba(207,213,223,.14); }
+    .place.fin { color: var(--accent); background: rgba(90,165,255,.13); }
+    .place.gold { color: var(--gold); background: rgba(242,184,59,.2); box-shadow: inset 0 0 0 1px rgba(242,184,59,.5); }
+    .place.award { color: var(--gold); background: rgba(242,184,59,.13); }
+    .certs { font-size: 12px; color: var(--dim); }
+    .certs a { font: 12px var(--mono); color: var(--accent); text-decoration: none; margin: 0 2px; }
+    .certs a:hover, .plinks a:hover { text-decoration: underline; }
+    .tags span { display: inline-block; font: 11px var(--mono); border: 1px solid var(--rule); padding: 0 6px; margin: 3px 3px 0 0; border-radius: 2px; }
+    .plinks a { color: var(--accent); text-decoration: none; font: 12px var(--mono); margin-right: 10px; }
+    .awlist { font-size: 13px; } .awlist div + div { margin-top: 3px; }
+    .trophy-mini { color: var(--gold); font-size: 13px; letter-spacing: 2px; }
+
+    /* zaman çizelgesi */
+    .switch { display: flex; gap: 2px; font-size: 13px; }
+    .switch button { background: none; border: 0; color: var(--dim); padding: 3px 10px; border-radius: 3px; cursor: pointer; font: 500 13px "Chakra Petch", sans-serif; }
+    .switch button.on { background: var(--panel2); color: var(--head); }
+    .tl-years { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 14px 0; }
+    .tl-years button { background: var(--panel2); border: 1px solid transparent; color: var(--dim); font: 12px var(--mono); padding: 3px 9px; border-radius: 3px; cursor: pointer; }
+    .tl-years button:hover { color: var(--head); }
+    .tl-years button.on { border-color: var(--accent); color: var(--head); }
+    .tl-wrap { overflow-x: auto; padding: 10px 14px 14px; }
+    .tl { --lab: 190px; min-width: 760px; }
+    .tl-r { display: grid; grid-template-columns: var(--lab) 1fr; align-items: center; height: 32px; }
+    .tl-r.axis { height: 28px; }
+    .tl-r.team { height: 36px; margin-top: 6px; }
+    .tl-r.proj.first { margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 4px; height: 38px; }
+    .tl-l { display: flex; align-items: center; gap: 0; min-width: 0; padding-right: 12px; font-size: 13px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tl-l > span { overflow: hidden; text-overflow: ellipsis; }
+    .tl-r.series .tl-l { padding-left: 30px; font-size: 12px; }
+    .tl-r.team .tl-l { color: var(--head); font-weight: 600; font-size: 14px; }
+    .tl-r.proj .tl-l { color: var(--text); }
+    .tl-t { position: relative; height: 100%; }
+    .tl-r.axis .tl-t span { position: absolute; top: 4px; transform: translateX(-50%); font: 12px var(--mono); border: 1px solid var(--rule); border-radius: 3px; padding: 1px 6px; background: var(--bg); white-space: nowrap; }
+    .tl-rows { position: relative; background-image: radial-gradient(#3a414e 1px, transparent 1px); background-size: 8px 8px; background-position: var(--lab) 0; padding-bottom: 6px; }
+    .tl-gridlayer { position: absolute; top: 0; bottom: 0; left: var(--lab); right: 0; pointer-events: none; }
+    .tl-gridlayer i { position: absolute; top: 0; bottom: 0; width: 1px; background: #4a5262; }
+    .tl-gridlayer i.minor { background: #363d4a; }
+    .tl-gridlayer b.today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--win); opacity: .7; pointer-events: auto; }
+    .tl-bar { position: absolute; top: 50%; height: 14px; margin-top: -7px; border-radius: 7px; background: var(--team); }
+    .tl-bar.open { border-top-right-radius: 0; border-bottom-right-radius: 0; mask-image: linear-gradient(90deg, #000 88%, transparent); }
+    .tl-final { position: absolute; top: 50%; height: 8px; margin-top: -4px; border-radius: 2px; background: var(--silver); opacity: .8; }
+    .tl-seg { position: absolute; top: 50%; height: 12px; margin-top: -6px; border-radius: 6px; background: var(--proj); box-shadow: 0 0 8px rgba(177,140,255,.45); }
+    .tl-cup { position: absolute; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; display: grid; place-items: center; border-radius: 50%; background: #262c36; border: 1px solid var(--gold); z-index: 2; cursor: default; }
+    .tl-cup.fin { border-color: var(--silver); }
+    .tl-cup svg { width: 13px; height: 13px; }
+    .tl-cup em { position: absolute; right: -7px; bottom: -5px; font: 600 10px var(--mono); font-style: normal; background: var(--panel2); color: var(--head); border-radius: 7px; padding: 0 4px; line-height: 14px; }
+    .tl-r .logo { margin-right: 8px; flex: none; }
+    .tl-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--dim); padding: 0 14px 12px; }
+    .tl-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 6px; vertical-align: -2px; margin-right: 5px; }
+    .tl-legend .lg-final { width: 12px; height: 8px; border-radius: 2px; background: var(--silver); vertical-align: 0; }
+    .tip { position: fixed; display: none; z-index: 50; max-width: min(360px, 90vw); background: #0e1218; color: var(--head); border: 1px solid var(--rule); font: 12px/1.45 "Chakra Petch", sans-serif; padding: 7px 10px; border-radius: 4px; white-space: pre-line; pointer-events: none; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+
+    .about { padding: 16px; margin: 0; }
+    .skills { margin: 0; padding: 4px 16px; }
+    .skills div { display: grid; grid-template-columns: 170px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+    .skills div:last-child { border-bottom: 0; }
+    .skills dt { color: var(--dim); font-size: 14px; }
+    .skills dd { margin: 0; color: var(--head); }
+    .links { display: flex; gap: 8px; padding: 14px 16px; }
+    .links a { background: var(--panel2); color: var(--head); text-decoration: none; padding: 7px 14px; border-radius: 3px; font-size: 14px; }
+    .links a:hover { background: var(--rule); }
+
+    footer { text-align: center; padding: 40px 16px; color: var(--bg); font-size: 13px; }
+
+    @media (max-width: 700px) {
+      .player { grid-template-columns: 1fr; }
+      .pic { min-height: 110px; }
+      .hide-sm { display: none; }
+      .skills div { grid-template-columns: 1fr; gap: 0; }
+      .tabs button { flex: none; padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="profile.html"><img src="src/redensy_logo.png" alt=""><span id="brand-name"></span></a>
+      <div style="display:flex;align-items:center">
+        <nav class="views">
+          <a href="index.html" data-i18n="vPortfolio"></a>
+          <a href="profile.html" class="on" data-i18n="vProfile"></a>
+        </nav>
+        <button id="lang" class="lang" aria-label="Language"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="box player">
+      <div class="pic"><span class="tagp" data-i18n="engineer"></span><img src="src/redensy_logo.png" alt=""></div>
+      <div class="info">
+        <h1 class="nick" id="nick"></h1>
+        <p class="real"><img class="flag" src="src/flags/tr.svg" alt="Türkiye" title="Türkiye"><span id="real"></span></p>
+        <dl class="rows" id="rows"></dl>
+      </div>
+      <div class="trophybar" id="trophybar"></div>
+    </section>
+
+    <nav class="tabs box" id="tabs">
+      <button data-tab="info" data-i18n="tInfo"></button>
+      <button data-tab="teams" data-i18n="tTeams"></button>
+      <button data-tab="projects" data-i18n="tProjects"></button>
+      <button data-tab="achievements" data-i18n="tAchievements"></button>
+    </nav>
+
+    <!-- GENEL -->
+    <section class="pane" id="p-info">
+      <h2 class="title" data-i18n="about"></h2>
+      <div class="box"><p class="about" id="about"></p></div>
+      <h2 class="title" data-i18n="skills"></h2>
+      <div class="box"><dl class="skills" id="skills"></dl></div>
+      <h2 class="title" data-i18n="contact"></h2>
+      <div class="box links" id="links"></div>
+    </section>
+
+    <!-- TAKIMLAR -->
+    <section class="pane" id="p-teams">
+      <h2 class="title" id="team-stats-title"></h2>
+      <div class="box stats" id="teamstats"></div>
+      <h2 class="title"><span id="tl-title"></span>
+        <span class="switch" id="tl-switch">
+          <button data-mode="teams" data-i18n="sTeams"></button>
+          <button data-mode="all" data-i18n="sAll"></button>
+        </span>
+      </h2>
+      <div class="box">
+        <div class="tl-years" id="tl-years"></div>
+        <div class="tl-wrap"><div class="tl" id="timeline"></div></div>
+        <div class="tl-legend" id="legend"></div>
+      </div>
+      <h2 class="title" id="breakdown-title"></h2>
+      <div class="box">
+        <table>
+          <thead><tr><th data-i18n="period"></th><th data-i18n="team"></th><th class="hide-sm" data-i18n="role"></th><th data-i18n="trophies"></th></tr></thead>
+          <tbody id="team-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROJELER -->
+    <section class="pane" id="p-projects">
+      <h2 class="title" data-i18n="tProjects"></h2>
+      <div class="box">
+        <table>
+          <thead><tr><th data-i18n="period"></th><th data-i18n="project"></th><th class="hide-sm" data-i18n="desc"></th></tr></thead>
+          <tbody id="project-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BAŞARILAR -->
+    <section class="pane" id="p-achievements">
+      <h2 class="title" data-i18n="tAchievements"></h2>
+      <div class="box">
+        <table>
+          <thead><tr><th data-i18n="place"></th><th data-i18n="event"></th><th class="hide-sm" data-i18n="team"></th><th data-i18n="year"></th></tr></thead>
+          <tbody id="achievement-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="data/content.js"></script>
+  <script>
+    const UI = {
+      en: { vPortfolio: "Portfolio", vProfile: "Profile", engineer: "Student", tInfo: "Info", tTeams: "Teams", tProjects: "Projects", tAchievements: "Achievements",
+            about: "About", skills: "Skills", contact: "Contact", currentTeam: "Current teams", uni: "University", field: "Field",
+            teamStats: () => "Team stats", timeline: () => "Timeline", breakdown: () => "Team history",
+            teamsN: "Teams", comps: "Competitions", yearsSince: (y) => `Years competing (since ${y})`, sTeams: "Teams", sAll: "Teams + projects",
+            period: "Time period", team: "Team", role: "Role", trophies: "Awards", project: "Project", desc: "Description",
+            place: "Result", event: "Event", year: "Year", finalist: "FINALIST", award: "AWARD", present: "Present", cert: "Certificate", certs: "Certificates",
+            finals: "TEKNOFEST finals", awards: "awards", lTeam: "Team", lProj: "Project", lAward: "Award", lFinal: "Final", today: "Today", other: "Other", allYears: "All years", finalWeek: "Final week" },
+      tr: { vPortfolio: "Portfolyo", vProfile: "Profil", engineer: "Öğrenci", tInfo: "Genel", tTeams: "Takımlar", tProjects: "Projeler", tAchievements: "Başarılar",
+            about: "Hakkımda", skills: "Yetenekler", contact: "İletişim", currentTeam: "Mevcut takımlar", uni: "Üniversite", field: "Alan",
+            teamStats: () => "Takım istatistikleri", timeline: () => "Zaman çizelgesi", breakdown: () => "Takım geçmişi",
+            teamsN: "Takım", comps: "Farklı yarışma", yearsSince: (y) => `Yıldır yarışıyor (${y}'den beri)`, sTeams: "Takımlar", sAll: "Takımlar + projeler",
+            period: "Dönem", team: "Takım", role: "Rol", trophies: "Ödüller", project: "Proje", desc: "Açıklama",
+            place: "Derece", event: "Yarışma", year: "Yıl", finalist: "FİNALİST", award: "ÖDÜL", present: "Bugün", cert: "Sertifika", certs: "Sertifikalar",
+            finals: "TEKNOFEST finali", awards: "ödül", lTeam: "Takım", lProj: "Proje", lAward: "Ödül", lFinal: "Final", today: "Bugün", other: "Diğer", allYears: "Tüm yıllar", finalWeek: "Final haftası" },
+    };
+    const S = window.SITE;
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    let lang = localStorage.getItem("lang") === "tr" ? "tr" : "en";
+    let tlMode = localStorage.getItem("tlMode") || "all";
+    const t = (o) => (o && typeof o === "object" ? o[lang] ?? o.en : o ?? "");
+    const CUP = (c) => `<svg viewBox="0 0 24 24" fill="${c}"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z"/></svg>`;
+
+    const isFinal = (a) => /finalist/i.test(a.result.en);
+    const awardCount = (a) => isFinal(a) ? 0 : (a.count || 1);
+    const finalsCount = S.achievements.reduce((n, a) => n + (isFinal(a) ? (a.certificates?.length || 1) : 0), 0);
+    const awardsTotal = S.achievements.reduce((n, a) => n + awardCount(a), 0);
+
+    // tarih yardımcıları
+    const ym = (s) => { const [y, m] = s.split("-").map(Number); return y + ((m || 1) - 1) / 12; };
+    const NOW = new Date(); const nowY = NOW.getFullYear() + NOW.getMonth() / 12;
+    const fmt = (s) => { if (!s) return UI[lang].present; const [y, m] = s.split("-"); return m ? new Date(y, m - 1).toLocaleString(lang === "tr" ? "tr-TR" : "en-US", { month: "short", year: "numeric" }) : y; };
+    const days = (a, b) => Math.round(((b ? new Date(b + "-01") : NOW) - new Date(a + "-01")) / 864e5);
+    const teamNames = (x) => x.names || [x.name];
+    const teamOf = (name) => (S.teams || []).find((x) => teamNames(x).includes(name));
+    const logo = (x) => x.logo ? `<img class="logo img" src="${esc(x.logo)}" alt="">` : `<span class="logo">${initials(x.name)}</span>`;
+    const initials = (n) => n.replace(/[^A-ZÇĞİÖŞÜ ]/g, "").split(" ").filter(Boolean).map((w) => w[0]).join("").slice(0, 2);
+
+    function render() {
+      const L = UI[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = L[el.dataset.i18n]));
+      $("lang").textContent = lang === "en" ? "TR" : "EN";
+
+      $("nick").textContent = S.name;
+      $("real").textContent = S.handle;
+      $("brand-name").textContent = S.name;
+      $("about").textContent = t(S.about);
+      $("footer").textContent = t(S.footer);
+      const teams = S.teams || [];
+      const current = teams.filter((x) => !x.end);
+      const uni = S.facts[0];
+      $("rows").innerHTML = `
+        <div><dt>${L.currentTeam}</dt><dd>${current.map((x) => `${logo(x)}${esc(x.display || x.name)}`).join("&nbsp;&nbsp;")}</dd></div>
+        <div><dt>${L.uni}</dt><dd>${esc(t(uni.value))}</dd></div>
+        <div><dt>${L.field}</dt><dd>${esc(t(S.role))}</dd></div>`;
+
+      const tub = S.achievements.find((a) => /TÜBİTAK/.test(a.title.en) && /2nd/.test(a.result.en));
+      $("trophybar").innerHTML = `
+        ${tub ? `<span class="tro" data-tip="${esc(t(tub.title))}">${CUP("var(--silver)")}<b>2nd</b> TÜBİTAK</span>` : ""}
+        <span class="tro">${CUP("var(--gold)")}<b>${awardsTotal}</b> ${L.awards}</span>
+        <span class="tro">${CUP("var(--accent)")}<b>${finalsCount}</b> ${L.finals}</span>`;
+
+      // takım istatistikleri
+      $("team-stats-title").textContent = L.teamStats(S.name.split(" ")[0]);
+      const comps = new Set(S.achievements.map((a) => a.series || a.title.en)).size;
+      const sinceY = Math.min(...teams.map((x) => +x.start.slice(0, 4)));
+      $("teamstats").innerHTML = [[teams.length, L.teamsN], [comps, L.comps], [NOW.getFullYear() - sinceY + 1, L.yearsSince(sinceY)]]
+        .map(([v, k]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
+
+      $("breakdown-title").textContent = L.breakdown(S.name.split(" ")[0]);
+      $("team-rows").innerHTML = teams.map((x) => {
+        const aw = S.achievements.filter((a) => teamNames(x).includes(a.team) && !isFinal(a));
+        return `<tr><td class="y">${fmt(x.start)} – ${fmt(x.end)}</td>
+          <td class="ev" style="white-space:nowrap">${logo(x)}${esc(x.display || x.name)}</td>
+          <td class="hide-sm">${esc(t(x.role))}</td>
+          <td class="awlist">${aw.length ? aw.map((a) => `<div><span class="y">${esc(a.year)}</span> ${esc(t(a.result))}</div>`).join("") : "—"}</td></tr>`;
+      }).join("");
+
+      renderTimeline();
+
+      $("project-rows").innerHTML = [...S.projects].sort((a, b) => (b.start || "").localeCompare(a.start || "")).map((p) => `
+        <tr><td class="y">${p.start ? `${fmt(p.start)} –<br>${fmt(p.end)}` : ""}</td>
+        <td><div class="ev">${esc(t(p.title))}</div><div class="tags">${(p.tags || []).map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+          ${p.links ? `<div class="plinks">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))} ↗</a>`).join("")}</div>` : ""}</td>
+        <td class="hide-sm">${esc(t(p.description))}</td></tr>`).join("");
+
+      $("achievement-rows").innerHTML = [...S.achievements].reverse().map((a) => {
+        const rank = (a.result.en.match(/^(\d)(st|nd|rd)\b/) || [])[1];
+        const cls = rank === "1" ? "gold" : rank === "2" ? "silver" : isFinal(a) ? "fin" : "award";
+        const label = rank ? (lang === "tr" ? rank + "." : rank + ({ 1: "ST", 2: "ND", 3: "RD" })[rank]) : isFinal(a) ? L.finalist : L.award;
+        return `<tr><td><span class="place ${cls}">${label}</span></td>
+        <td><div class="ev">${esc(t(a.title))}</div><div class="sub">${esc(t(a.result))}</div>
+          ${a.certificates ? `<div class="certs">${a.certificates.length > 1 ? L.certs : L.cert}: ${a.certificates.map((c) => `<a href="${esc(c.file)}" target="_blank" rel="noopener">${esc(c.year)}</a>`).join(" | ")}</div>` : ""}</td>
+        <td class="hide-sm" style="white-space:nowrap">${a.team && teamOf(a.team) ? logo(teamOf(a.team)) : ""}${esc(a.team || "—")}</td><td class="y">${esc(a.year)}</td></tr>`;
+      }).join("");
+
+      $("skills").innerHTML = S.skills.map((s) => `<div><dt>${esc(t(s.group))}</dt><dd>${esc(t(s.items))}</dd></div>`).join("");
+      $("links").innerHTML = S.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("");
+    }
+
+    const SERIES = {
+      robotaxi: { en: "Robotaxi", tr: "Robotaksi" },
+      ec: { en: "Efficiency Challenge", tr: "Efficiency Challenge" },
+      agri: { en: "Agricultural UGV", tr: "Tarımsal İKA" },
+      robotics: { en: "Robotics in Industry", tr: "Sanayide Robotik" },
+      swarm: { en: "Swarm UAV", tr: "Sürü İHA" },
+      tubitak: { en: "TÜBİTAK 2204-A", tr: "TÜBİTAK 2204-A" },
+    };
+    let tlYear = "all";
+    const ymd = (s) => { const [y, m = 1, d = 1] = s.split("-").map(Number); return y + (m - 1) / 12 + (d - 1) / 365; };
+    const fmtDay = (s) => new Date(s).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { day: "numeric", month: "short", year: "numeric" });
+    const fmtRange = (a, b) => `${new Date(a).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { day: "numeric", month: "short" })} – ${fmtDay(b)}`;
+
+    function renderTimeline() {
+      const L = UI[lang];
+      $("tl-title").textContent = L.timeline(S.name.split(" ")[0]);
+      document.querySelectorAll("#tl-switch button").forEach((b) => b.classList.toggle("on", b.dataset.mode === tlMode));
+
+      // satırlar: takım + altında yarışma serileri, sonra projeler
+      const rows = [];
+      const seriesRows = (fn) => {
+        const by = {};
+        S.achievements.filter((a) => a.series && fn(a)).forEach((a) => (by[a.series] ??= []).push(a));
+        return Object.entries(by).map(([k, list]) => ({ kind: "series", label: t(SERIES[k] || k), list }));
+      };
+      (S.teams || []).forEach((x) => {
+        rows.push({ ...x, kind: "team", label: x.display || x.name });
+        rows.push(...seriesRows((a) => teamNames(x).includes(a.team)));
+      });
+      const other = seriesRows((a) => !a.team || !teamOf(a.team));
+      if (other.length) rows.push(...other);
+      if (tlMode === "all") S.projects.filter((p) => p.start && !(S.teams || []).some((x) => teamNames(x).some((n) => t(p.title).includes(n)) || /GACA/.test(t(p.title))))
+        .sort((a, b) => a.start.localeCompare(b.start)).forEach((p, i) => rows.push({ ...p, kind: "proj", label: t(p.title).split(" — ")[0], first: i === 0 }));
+
+      const firstY = Math.floor(Math.min(...(S.teams || []).map((x) => ym(x.start)), ...S.projects.filter((p) => p.start).map((p) => ym(p.start))));
+      const years = []; for (let y = firstY; y <= NOW.getFullYear(); y++) years.push(y);
+      $("tl-years").innerHTML = `<button data-y="all" class="${tlYear === "all" ? "on" : ""}">${L.allYears}</button>` + years.map((y) => `<button data-y="${y}" class="${String(y) === tlYear ? "on" : ""}">${y}</button>`).join("");
+      const zoom = tlYear !== "all";
+      const v0 = zoom ? +tlYear : firstY, v1 = zoom ? +tlYear + 1 : NOW.getFullYear() + 1;
+      const x = (v) => ((Math.min(Math.max(v, v0), v1) - v0) / (v1 - v0)) * 100;
+      const inView = (a, b) => b >= v0 && a <= v1;
+      const loc = lang === "tr" ? "tr-TR" : "en-US";
+
+      // eksen ve ızgara (sadece iz alanında)
+      let axis = "", grid = "";
+      if (zoom) {
+        for (let m = 0; m < 12; m++) axis += `<span style="left:${x(v0 + (m + .5) / 12)}%">${new Date(v0, m).toLocaleString(loc, { month: "short" })}</span>`;
+        for (let m = 0; m <= 12; m++) grid += `<i class="${m % 12 ? "minor" : ""}" style="left:${x(v0 + m / 12)}%"></i>`;
+      } else {
+        for (let y = v0; y < v1; y++) axis += `<span style="left:${x(y + .5)}%">${y}</span>`;
+        for (let y = v0; y <= v1; y++) grid += `<i style="left:${x(y)}%"></i>`;
+      }
+      if (inView(nowY, nowY)) grid += `<b class="today" style="left:${x(nowY)}%" data-tip="${L.today}: ${fmtDay(NOW.toISOString().slice(0, 10))}"></b>`;
+
+      // kupa noktaları: birbirine çok yakın olanlar tek kupada toplanır (sayı rozetiyle)
+      const cups = (pts) => {
+        pts.sort((a, b) => a.pos - b.pos);
+        const gap = zoom ? 2.2 : 3.2, groups = [];
+        pts.forEach((p) => { const g = groups[groups.length - 1]; if (g && p.pos - g.last < gap) { g.items.push(p); g.last = p.pos; } else groups.push({ items: [p], last: p.pos }); });
+        return groups.map((g) => {
+          const pos = g.items.reduce((n, p) => n + p.pos, 0) / g.items.length;
+          const gold = g.items.some((p) => p.gold);
+          return `<span class="tl-cup${gold ? "" : " fin"}" style="left:${pos}%" data-tip="${esc(g.items.map((p) => p.tip).join("\n\n"))}">${CUP(gold ? "var(--gold)" : "var(--silver)")}${g.items.length > 1 ? `<em>${g.items.length}</em>` : ""}</span>`;
+        }).join("");
+      };
+
+      let html = `<div class="tl-r axis"><div class="tl-l"></div><div class="tl-t">${axis}</div></div><div class="tl-rows"><div class="tl-gridlayer">${grid}</div>`;
+      rows.forEach((it) => {
+        let label = esc(it.label), track = "", cls = it.kind;
+        const pts = [];
+        if (it.kind === "team") {
+          label = `${logo(it)}<span>${esc(it.label)}</span>`;
+          const a = ym(it.start), b = it.end ? ym(it.end) + 1 / 12 : nowY;
+          if (inView(a, b)) track = `<span class="tl-bar team${!it.end ? " open" : ""}" style="left:${x(a)}%;width:${x(b) - x(a)}%" data-tip="${esc(`${it.label}\n${fmt(it.start)} – ${fmt(it.end)}\n${t(it.role)}`)}"></span>`;
+        } else if (it.kind === "series") {
+          const awards = it.list.filter((a) => a.date).map((a) => ({ a, d: ymd(a.date), used: false }));
+          it.list.forEach((a) => (a.events || []).forEach((e) => {
+            const f0 = ymd(e.final[0]), f1 = ymd(e.final[1]) + 1 / 365;
+            if (!inView(f0, f1)) return;
+            const aw = awards.find((w) => !w.used && Math.abs(w.d - f1) < 10 / 365);
+            if (aw) aw.used = true;
+            const tip = `${t(a.title)}\n${L.finalWeek}: ${fmtRange(e.final[0], e.final[1])}` + (aw ? `\n🏆 ${t(aw.a.result)}` : "");
+            track += `<span class="tl-final" style="left:${x(f0)}%;width:${Math.max(x(f1) - x(f0), .4)}%"></span>`;
+            pts.push({ pos: x(f1), gold: !!aw, tip });
+          }));
+          awards.filter((w) => !w.used && inView(w.d, w.d)).forEach((w) => pts.push({ pos: x(w.d), gold: true, tip: `${t(w.a.title)}\n${fmtDay(w.a.date)}\n🏆 ${t(w.a.result)}` }));
+        } else if (it.kind === "proj") {
+          if (it.first) cls += " first";
+          const segs = it.events ? it.events.map((e) => [e.from, e.to, t(e.label)]) : [[it.start + "-01", it.end ? it.end + "-28" : NOW.toISOString().slice(0, 10), ""]];
+          segs.forEach(([f, to, lab]) => {
+            const a = ymd(f), b = ymd(to) + 1 / 365;
+            if (inView(a, b)) track += `<span class="tl-seg" style="left:${x(a)}%;width:${Math.max(x(b) - x(a), 1)}%" data-tip="${esc(`${it.label}${lab ? " · " + lab : ""}\n${fmtRange(f, to)}`)}"></span>`;
+          });
+        }
+        html += `<div class="tl-r ${cls}"><div class="tl-l" title="${esc(it.label)}">${label}</div><div class="tl-t">${track}${cups(pts)}</div></div>`;
+      });
+      html += `</div>`;
+      $("timeline").innerHTML = html;
+
+      const mini = (c) => CUP(c).replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px;margin-right:4px"');
+      $("legend").innerHTML = `<span><i style="background:var(--team)"></i>${L.lTeam}</span>`
+        + (tlMode === "all" ? `<span><i style="background:var(--proj)"></i>${L.lProj}</span>` : "")
+        + `<span><i class="lg-final"></i>${L.finalWeek}</span>`
+        + `<span>${mini("var(--silver)")}${L.lFinal}</span><span>${mini("var(--gold)")}${L.lAward}</span>`;
+    }
+
+    // açıklama balonu: kutudan bağımsız, ekran içinde kalır
+    const tipEl = document.createElement("div"); tipEl.className = "tip"; document.body.appendChild(tipEl);
+    document.addEventListener("mouseover", (e) => {
+      const el = e.target.closest("[data-tip]");
+      if (!el) { tipEl.style.display = "none"; return; }
+      tipEl.textContent = el.dataset.tip; tipEl.style.display = "block";
+      const r = el.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+      let left = r.left + r.width / 2 - w / 2; left = Math.max(8, Math.min(left, innerWidth - w - 8));
+      let top = r.top - h - 8; if (top < 8) top = r.bottom + 8;
+      tipEl.style.left = left + "px"; tipEl.style.top = top + "px";
+    });
+    addEventListener("scroll", () => (tipEl.style.display = "none"), true);
+
+    // sekmeler (adres çubuğunda #teams gibi kalır, paylaşılabilir)
+    function showTab(name) {
+      if (!document.getElementById("p-" + name)) name = "info";
+      document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("on", p.id === "p-" + name));
+      document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
+    }
+    $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { history.replaceState(null, "", "#" + b.dataset.tab); showTab(b.dataset.tab); } });
+    $("tl-years").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { tlYear = b.dataset.y; renderTimeline(); } });
+    $("tl-switch").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { tlMode = b.dataset.mode; localStorage.setItem("tlMode", tlMode); renderTimeline(); } });
+    $("lang").addEventListener("click", () => { lang = lang === "en" ? "tr" : "en"; localStorage.setItem("lang", lang); render(); });
+    addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+
+    render();
+    showTab(location.hash.slice(1) || "info");
+  </script>
+</body>
+</html>
