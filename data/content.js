@@ -280,6 +280,11 @@ window.SITE = {
   certifications: [
     {
       year: "2026",
+      title: { en: "UAV Pilot License — İHA-1", tr: "İHA-1 Pilot Lisansı" },
+      detail: { en: "Sport / Amateur · DGCA Türkiye (SHGM)", tr: "Sportif / Amatör · SHGM" },
+    },
+    {
+      year: "2026",
       title: "IELTS Academic",
       detail: { en: "Overall 7.5 (CEFR C1) · Listening 8.5 · Reading 8.0 · Writing 7.0 · Speaking 7.0", tr: "Genel 7.5 (CEFR C1) · Dinleme 8.5 · Okuma 8.0 · Yazma 7.0 · Konuşma 7.0" },
     },
