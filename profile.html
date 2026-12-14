@@ -374,7 +374,7 @@
 
       $("skills").innerHTML = S.skills.map((s) => `<div><dt>${esc(t(s.group))}</dt><dd>${esc(t(s.items))}</dd></div>`).join("");
       $("cert-list").innerHTML = (S.certifications || []).map((c) => `<div><dt>${esc(c.year)}</dt><dd><b>${esc(t(c.title))}</b>${c.detail ? ` — ${esc(t(c.detail))}` : ""}</dd></div>`).join("");
-      $("links").innerHTML = S.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("");
+      $("links").innerHTML = S.links.map((l) => `<a href="${esc(t(l.url))}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("");
     }
 
     const SERIES = {

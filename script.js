@@ -68,7 +68,7 @@ function render() {
 
   $("interest-list").innerHTML = S.interests.map((i) => `<li>${esc(t(i))}</li>`).join("");
   $("skill-list").innerHTML = S.skills.map((s) => `<dt>${esc(t(s.group))}</dt><dd>${esc(t(s.items))}</dd>`).join("");
-  $("link-list").innerHTML = S.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("");
+  $("link-list").innerHTML = S.links.map((l) => `<a href="${esc(t(l.url))}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("");
 }
 
 $("lang").addEventListener("click", () => {

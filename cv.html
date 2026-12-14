@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>CV — Ömer Elikalfa</title>
+  <link rel="icon" href="src/redensy_logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <!--
+    CV — data/content.js'ten otomatik oluşur. Türkçe: cv.html?lang=tr
+    PDF: tarayıcıda Yazdır → PDF olarak kaydet (A4, kenar boşluğu yok).
+  -->
+  <style>
+    @page { size: A4; margin: 13mm 15mm 12mm; }
+    :root { --ink: #1c1c1f; --dim: #5b5b63; --rule: #dcdbd6; --acc: #a86f00; }
+    * { box-sizing: border-box; }
+    html { background: #e9e8e4; }
+    body { margin: 0; font: 9.6pt/1.42 "IBM Plex Sans", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; padding: 14mm 15mm 12mm; }
+    @media screen { .page { margin: 16px auto; box-shadow: 0 2px 16px rgba(0,0,0,.12); } }
+    @media print { html { background: #fff; } .page { width: auto; min-height: 0; padding: 0; } }
+    h2 { break-after: avoid; }
+    a { color: inherit; text-decoration: none; }
+
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 9px; border-bottom: 2px solid var(--ink); }
+    h1 { font: 600 24pt/1 "Chakra Petch", sans-serif; margin: 0; letter-spacing: .01em; }
+    .role { margin-top: 5px; color: var(--dim); font-size: 10.5pt; }
+    .contact { text-align: right; font: 8.4pt/1.6 "JetBrains Mono", monospace; color: var(--dim); }
+    .contact a { color: var(--ink); }
+    .summary { margin: 10px 0 0; }
+    .hl { margin-top: 6px; font: 8.4pt "JetBrains Mono", monospace; color: var(--acc); }
+
+    h2 { font: 600 10pt "Chakra Petch", sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--acc); margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--rule); }
+    .row { display: grid; grid-template-columns: 22mm 1fr; gap: 10px; margin-bottom: 7px; break-inside: avoid; }
+    .when { font: 8.4pt/1.7 "JetBrains Mono", monospace; color: var(--dim); white-space: nowrap; }
+    .t { font-weight: 600; }
+    .t .sub { font-weight: 400; color: var(--dim); }
+    .r { color: var(--dim); font-size: 8.8pt; }
+    .d { margin-top: 1px; }
+    .tags { margin-top: 2px; font: 7.8pt "JetBrains Mono", monospace; color: var(--dim); }
+    .aw { margin-bottom: 3px; }
+    dl { display: grid; grid-template-columns: 36mm 1fr; gap: 3px 10px; margin: 0; }
+    dt { color: var(--dim); }
+    dd { margin: 0; }
+    .tools { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; font: 12px "JetBrains Mono", monospace; }
+    .tools a { background: #1c1c1f; color: #fff; padding: 6px 10px; border-radius: 3px; }
+    @media print { .tools { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="tools"><a id="lang" href="#"></a><a href="#" onclick="print();return false">PDF</a></div>
+  <div class="page">
+    <header>
+      <div><h1 id="name"></h1><div class="role" id="role"></div></div>
+      <div class="contact" id="contact"></div>
+    </header>
+    <p class="summary" id="summary"></p>
+    <div class="hl" id="hl"></div>
+
+    <h2 data-i18n="edu"></h2><div id="edu"></div>
+    <h2 data-i18n="projects"></h2><div id="projects"></div>
+    <h2 data-i18n="awards"></h2><div id="awards"></div>
+    <h2 data-i18n="skills"></h2><dl id="skills"></dl>
+  </div>
+
+  <script src="data/content.js"></script>
+  <script>
+    const S = window.SITE;
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const lang = new URLSearchParams(location.search).get("lang") === "tr" ? "tr" : "en";
+    const t = (o) => (o && typeof o === "object" ? o[lang] ?? o.en : o ?? "");
+    const UI = {
+      en: { edu: "Education", projects: "Projects & teams", awards: "Awards & certifications", skills: "Skills", finals: "TEKNOFEST finals", awardsN: "awards & rankings", tub: "2nd in Turkey · TÜBİTAK 2204-A", present: "present" },
+      tr: { edu: "Eğitim", projects: "Projeler ve takımlar", awards: "Ödüller ve sertifikalar", skills: "Yetenekler", finals: "TEKNOFEST finali", awardsN: "ödül ve derece", tub: "TÜBİTAK 2204-A Türkiye 2.'si", present: "devam" },
+    }[lang];
+
+    document.documentElement.lang = lang;
+    document.title = (lang === "tr" ? "Özgeçmiş" : "CV") + " — " + S.name;
+    document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = UI[el.dataset.i18n]));
+    $("lang").textContent = lang === "en" ? "TR" : "EN";
+    $("lang").href = lang === "en" ? "?lang=tr" : "?";
+
+    // sınıf (Eylül'de artar)
+    const [sy, sm] = S.studyStart.split("-").map(Number), now = new Date();
+    const n = now.getFullYear() - sy + (now.getMonth() + 1 >= sm ? 1 : 0);
+    $("name").textContent = S.name;
+    $("role").textContent = t(S.role) + (lang === "tr" ? ` · ${n}. sınıf` : ` · ${n}${({ 1: "st", 2: "nd", 3: "rd" })[n] || "th"} year`);
+
+    const site = "redensy.github.io";
+    const li = S.links.find((l) => /linkedin/i.test(l.url)), gh = S.links.find((l) => /github/i.test(l.url)), mail = S.links.find((l) => /^mailto:/.test(l.url));
+    $("contact").innerHTML = [
+      mail && `<a href="${esc(mail.url)}">${esc(mail.url.slice(7))}</a>`,
+      `<a href="https://${site}">${site}</a>`,
+      li && `<a href="${esc(li.url)}">${esc(li.url.replace(/^https?:\/\/(www\.)?/, ""))}</a>`,
+      gh && `<a href="${esc(gh.url)}">${esc(gh.url.replace(/^https?:\/\//, ""))}</a>`,
+      t(S.facts.find((f) => /based/i.test(f.key.en))?.value).replace(", TR", lang === "tr" ? ", Türkiye" : ", Türkiye"),
+    ].filter(Boolean).join("<br>");
+
+    $("summary").textContent = t(S.cv.summary);
+    const isFin = (a) => /finalist/i.test(a.result.en);
+    const finals = S.achievements.reduce((k, a) => k + (isFin(a) ? (a.certificates?.length || 1) : 0), 0);
+    const awards = S.achievements.filter((a) => !isFin(a)).length;
+    $("hl").textContent = [UI.tub, `${finals} ${UI.finals}`, `${awards} ${UI.awardsN}`].join("  ·  ");
+
+    $("edu").innerHTML = S.cv.education.map((e) =>
+      `<div class="row"><div class="when">${esc(e.period)}</div><div><div class="t">${esc(t(e.title))}</div><div class="r">${esc(t(e.place))}</div></div></div>`).join("");
+
+    const yr = (p) => { const a = p.start.slice(0, 4), b = p.end ? p.end.slice(0, 4) : ""; return p.end ? (a === b ? a : `${a} – ${b}`) : `${a} –`; };
+    $("projects").innerHTML = S.projects.map((p) => {
+      const [name, sub] = t(p.title).split(" — ");
+      const tags = (p.tags || []).map(t).join(" · ");
+      return `<div class="row"><div class="when">${esc(yr(p))}</div><div>
+        <div class="t">${esc(name)}${sub ? ` <span class="sub">— ${esc(sub)}</span>` : ""}</div>
+        ${p.role ? `<div class="r">${esc(t(p.role))}</div>` : ""}
+        <div class="d">${esc(t(p.description))}</div>
+        ${tags ? `<div class="tags">${esc(tags)}</div>` : ""}</div></div>`;
+    }).join("");
+
+    const aw = [...S.achievements].reverse().map((a) =>
+      `<div class="row aw"><div class="when">${esc(a.year)}</div><div><span class="t">${esc(t(a.title))}</span> — ${esc(t(a.result))}</div></div>`);
+    const ce = (S.certifications || []).map((c) =>
+      `<div class="row aw"><div class="when">${esc(c.year)}</div><div><span class="t">${esc(t(c.title))}</span>${c.detail ? ` — ${esc(t(c.detail))}` : ""}</div></div>`);
+    $("awards").innerHTML = [...aw, ...ce].join("");
+
+    $("skills").innerHTML = S.skills.map((s) => `<dt>${esc(t(s.group))}</dt><dd>${esc(t(s.items))}</dd>`).join("");
+  </script>
+</body>
+</html>

@@ -264,6 +264,18 @@ window.SITE = {
     { en: "Power electronics & e-mobility", tr: "Güç elektroniği ve elektrikli mobilite" },
   ],
 
+  // Sadece CV'de (cv.html) kullanılır
+  cv: {
+    summary: {
+      en: "Electrical & Electronics Engineering student focused on embedded systems, PCB design and autonomous vehicles. On TEKNOFEST teams since 2022 — electric vehicles, autonomous cars and UAVs — building the electronics and embedded software.",
+      tr: "Gömülü sistemler, PCB tasarımı ve otonom araçlara odaklanan Elektrik-Elektronik Mühendisliği öğrencisi. 2022'den beri TEKNOFEST takımlarında elektrikli araç, otonom araç ve İHA projelerinin elektroniğini ve gömülü yazılımını geliştiriyorum.",
+    },
+    education: [
+      { period: "2025 –", title: { en: "B.Sc. Electrical & Electronics Engineering", tr: "Elektrik-Elektronik Mühendisliği (Lisans)" }, place: { en: "Sakarya University of Applied Sciences", tr: "Sakarya Uygulamalı Bilimler Üniversitesi" } },
+      { period: "2021 – 2025", title: { en: "High school (science & mathematics)", tr: "Lise (sayısal)" }, place: "Zonguldak Borsa İstanbul Anadolu Lisesi" },
+    ],
+  },
+
   // Sertifikalar ve lisanslar (yarışma sertifikaları hariç). Belge PDF'i koyma: kişisel bilgi içeriyor.
   certifications: [
     {
@@ -286,6 +298,7 @@ window.SITE = {
     { label: "GitHub", url: "https://github.com/redensy" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/omerelikalfa" },
     { label: "omerelikalfa078@gmail.com", url: "mailto:omerelikalfa078@gmail.com" },
+    { label: { en: "CV (PDF)", tr: "Özgeçmiş (PDF)" }, url: { en: "src/cv/Omer_Elikalfa_CV.pdf", tr: "src/cv/Omer_Elikalfa_CV_TR.pdf" } },
   ],
 
   // Gizli söz — sayfada görünmez, sadece seçilince belli olur.
