@@ -105,6 +105,7 @@ h3 { font: 12px var(--mono); color: var(--dim); text-transform: uppercase; lette
 .p-links a:hover { text-decoration: underline; }
 
 /* başarılar */
+.sub-h { margin: 32px 0 4px; }
 .awards { list-style: none; margin: 0; padding: 0; }
 .awards li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .awards .y { font: 13px var(--mono); color: var(--amber); padding-top: 3px; white-space: nowrap; }

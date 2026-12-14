@@ -210,6 +210,8 @@
       <div class="box"><p class="about" id="about"></p></div>
       <h2 class="title" data-i18n="skills"></h2>
       <div class="box"><dl class="skills" id="skills"></dl></div>
+      <h2 class="title" data-i18n="licenses"></h2>
+      <div class="box"><dl class="skills" id="cert-list"></dl></div>
       <h2 class="title" data-i18n="contact"></h2>
       <div class="box links" id="links"></div>
     </section>
@@ -268,14 +270,14 @@
   <script>
     const UI = {
       en: { vPortfolio: "Portfolio", vProfile: "Profile", engineer: "Student", tInfo: "Info", tTeams: "Teams", tProjects: "Projects", tAchievements: "Achievements",
-            about: "About", skills: "Skills", contact: "Contact", currentTeam: "Current teams", uni: "University", field: "Field",
+            about: "About", skills: "Skills", contact: "Contact", licenses: "Certifications & licenses", currentTeam: "Current teams", uni: "University", field: "Field",
             teamStats: () => "Team stats", timeline: () => "Timeline", breakdown: () => "Team history",
             teamsN: "Teams", comps: "Competitions", yearsSince: (y) => `Years competing (since ${y})`, sTeams: "Teams", sAll: "Teams + projects",
             period: "Time period", team: "Team", role: "Role", trophies: "Awards", project: "Project", desc: "Description",
             place: "Result", event: "Event", year: "Year", finalist: "FINALIST", award: "AWARD", present: "Present", cert: "Certificate", certs: "Certificates",
             finals: "TEKNOFEST finals", awards: "awards", lTeam: "Team", lProj: "Project", lAward: "Award", lFinal: "Final", today: "Today", other: "Other", allYears: "All years", finalWeek: "Final week", projectWord: "project", scrollHint: "← swipe to see all years →" },
       tr: { vPortfolio: "Portfolyo", vProfile: "Profil", engineer: "Öğrenci", tInfo: "Genel", tTeams: "Takımlar", tProjects: "Projeler", tAchievements: "Başarılar",
-            about: "Hakkımda", skills: "Yetenekler", contact: "İletişim", currentTeam: "Mevcut takımlar", uni: "Üniversite", field: "Alan",
+            about: "Hakkımda", skills: "Yetenekler", contact: "İletişim", licenses: "Sertifikalar ve lisanslar", currentTeam: "Mevcut takımlar", uni: "Üniversite", field: "Alan",
             teamStats: () => "Takım istatistikleri", timeline: () => "Zaman çizelgesi", breakdown: () => "Takım geçmişi",
             teamsN: "Takım", comps: "Farklı yarışma", yearsSince: (y) => `Yıldır yarışıyor (${y}'den beri)`, sTeams: "Takımlar", sAll: "Takımlar + projeler",
             period: "Dönem", team: "Takım", role: "Rol", trophies: "Ödüller", project: "Proje", desc: "Açıklama",
@@ -371,6 +373,7 @@
       }).join("");
 
       $("skills").innerHTML = S.skills.map((s) => `<div><dt>${esc(t(s.group))}</dt><dd>${esc(t(s.items))}</dd></div>`).join("");
+      $("cert-list").innerHTML = (S.certifications || []).map((c) => `<div><dt>${esc(c.year)}</dt><dd><b>${esc(t(c.title))}</b>${c.detail ? ` — ${esc(t(c.detail))}` : ""}</dd></div>`).join("");
       $("links").innerHTML = S.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("");
     }
 

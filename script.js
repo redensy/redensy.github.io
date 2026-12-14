@@ -1,6 +1,6 @@
 const UI = {
-  en: { projects: "Projects", achievements: "Achievements", about: "About", interests: "Interests", skills: "Skills", contact: "Contact", sheet: "ENGINEERING PORTFOLIO", cert: "Certificate", certs: "Certificates", hFinals: "TEKNOFEST finals", toProfile: "Timeline & team history — profile view", hAwards: "awards & rankings", vPortfolio: "Portfolio", vProfile: "Profile" },
-  tr: { projects: "Projeler", achievements: "Başarılar", about: "Hakkımda", interests: "İlgi Alanları", skills: "Yetenekler", contact: "İletişim", sheet: "MÜHENDİSLİK PORTFOLYOSU", cert: "Sertifika", certs: "Sertifikalar", hFinals: "TEKNOFEST finali", toProfile: "Zaman çizelgesi ve takım geçmişi — profil görünümü", hAwards: "ödül ve derece", vPortfolio: "Portfolyo", vProfile: "Profil" },
+  en: { projects: "Projects", achievements: "Achievements", about: "About", interests: "Interests", skills: "Skills", contact: "Contact", sheet: "ENGINEERING PORTFOLIO", cert: "Certificate", certs: "Certificates", hFinals: "TEKNOFEST finals", toProfile: "Timeline & team history — profile view", hAwards: "awards & rankings", licenses: "Certifications & licenses", vPortfolio: "Portfolio", vProfile: "Profile" },
+  tr: { projects: "Projeler", achievements: "Başarılar", about: "Hakkımda", interests: "İlgi Alanları", skills: "Yetenekler", contact: "İletişim", sheet: "MÜHENDİSLİK PORTFOLYOSU", cert: "Sertifika", certs: "Sertifikalar", hFinals: "TEKNOFEST finali", toProfile: "Zaman çizelgesi ve takım geçmişi — profil görünümü", hAwards: "ödül ve derece", licenses: "Sertifikalar ve lisanslar", vPortfolio: "Portfolyo", vProfile: "Profil" },
 };
 
 const S = window.SITE;
@@ -62,6 +62,9 @@ function render() {
 
   $("achievement-list").innerHTML = [...S.achievements].reverse().map((a) =>
     `<li><span class="y">${esc(a.year)}</span><div><div class="t">${esc(t(a.title))}</div><div class="r">${esc(t(a.result))}</div>${a.note ? `<div class="note">${esc(t(a.note))}</div>` : ""}${certLinks(a)}</div></li>`).join("");
+
+  $("cert-list").innerHTML = (S.certifications || []).map((c) =>
+    `<li><span class="y">${esc(c.year)}</span><div><div class="t">${esc(t(c.title))}</div>${c.detail ? `<div class="r">${esc(t(c.detail))}</div>` : ""}</div></li>`).join("");
 
   $("interest-list").innerHTML = S.interests.map((i) => `<li>${esc(t(i))}</li>`).join("");
   $("skill-list").innerHTML = S.skills.map((s) => `<dt>${esc(t(s.group))}</dt><dd>${esc(t(s.items))}</dd>`).join("");

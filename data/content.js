@@ -264,13 +264,22 @@ window.SITE = {
     { en: "Power electronics & e-mobility", tr: "Güç elektroniği ve elektrikli mobilite" },
   ],
 
+  // Sertifikalar ve lisanslar (yarışma sertifikaları hariç). Belge PDF'i koyma: kişisel bilgi içeriyor.
+  certifications: [
+    {
+      year: "2026",
+      title: "IELTS Academic",
+      detail: { en: "Overall 7.5 (CEFR C1) · Listening 8.5 · Reading 8.0 · Writing 7.0 · Speaking 7.0", tr: "Genel 7.5 (CEFR C1) · Dinleme 8.5 · Okuma 8.0 · Yazma 7.0 · Konuşma 7.0" },
+    },
+  ],
+
   skills: [
     { group: { en: "Programming", tr: "Programlama" }, items: "C, C++, Python, MATLAB, Bash" },
     { group: { en: "Embedded", tr: "Gömülü" }, items: "STM32 (HAL), ESP32, Teensy, Arduino, Pixhawk / MAVLink" },
     { group: { en: "Robotics & AI", tr: "Robotik ve yapay zekâ" }, items: "ROS 2, Isaac Sim, OpenCV, YOLO, PyTorch, Jetson" },
     { group: { en: "Electronics", tr: "Elektronik" }, items: "KiCad, EasyEDA, LTspice, Proteus" },
     { group: { en: "Systems", tr: "Sistem" }, items: "Linux, Git, Qt, SSH, B.A.T.M.A.N. mesh" },
-    { group: { en: "Languages", tr: "Diller" }, items: { en: "Turkish (native), English (C1), German (A1)", tr: "Türkçe (ana dil), İngilizce (C1), Almanca (A1)" } },
+    { group: { en: "Languages", tr: "Diller" }, items: { en: "Turkish (native), English (C1 · IELTS 7.5), German (A1)", tr: "Türkçe (ana dil), İngilizce (C1 · IELTS 7.5), Almanca (A1)" } },
   ],
 
   links: [
