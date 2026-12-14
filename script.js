@@ -48,7 +48,7 @@ function render() {
 
   $("project-list").innerHTML = S.projects.map((p, i) => `
     <article class="project">
-      ${p.image ? `<img src="${esc(p.image)}" alt="${esc(t(p.title))}" loading="lazy">` : ""}
+      ${p.image ? `<img src="${esc(p.image)}" alt="${esc(t(p.title))}" loading="lazy">` : `<div class="p-ph" aria-hidden="true">${esc(t(p.title).split(" — ")[0])}</div>`}
       <div class="p-body">
         <span class="p-id">P${String(i + 1).padStart(2, "0")}</span>
         <h4>${esc(t(p.title))}</h4>

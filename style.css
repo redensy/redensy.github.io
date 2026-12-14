@@ -88,10 +88,12 @@ h2 {
 h3 { font: 12px var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 12px; font-weight: 400; }
 
 /* projeler */
-.projects { align-items: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.projects { align-items: stretch; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .project { background: var(--panel); border: 1px solid var(--rule); display: flex; flex-direction: column; transition: border-color .15s; }
 .project:hover { border-color: var(--amber-dim); }
 .project img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-bottom: 1px solid var(--rule); filter: saturate(.85); }
+.p-ph { aspect-ratio: 16/9; display: grid; place-items: center; border-bottom: 1px solid var(--rule); font: 600 15px var(--mono); letter-spacing: .12em; color: var(--dim);
+  background: linear-gradient(var(--rule) 1px, transparent 1px) 0 0/20px 20px, linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0/20px 20px; opacity: .8; }
 .p-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
 .p-id { font: 11px var(--mono); color: var(--dim); }
 .project h4 { margin: 2px 0 8px; color: var(--head); font-size: 18px; font-weight: 600; }

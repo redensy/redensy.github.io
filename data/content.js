@@ -35,7 +35,7 @@ window.SITE = {
 
   projects: [
     {
-      title: { en: "TOLGA — GPS-independent autonomous UAV", tr: "TOLGA — GPS'ten bağımsız otonom İHA" },
+      title: { en: "TOLGA — Autonomous UAV", tr: "TOLGA — Otonom İHA" },
       subtitle: "Tam Otonom Lokalizasyon ve Güdüm Altyapısı",
       role: { en: "Flight controller board & firmware · mission software · route algorithms", tr: "Uçuş kontrol kartı ve yazılımı · görev yazılımı · rota algoritmaları" },
       start: "2023-09",
@@ -44,11 +44,11 @@ window.SITE = {
         { label: "DEÜ EFES-2026", from: "2026-05-16", to: "2026-05-21" },
       ],
       description: {
-        en: "A fully autonomous UAV that navigates with only its camera and AI — no GPS, GNSS or RF — so electronic warfare can't stop it. I designed the flight controller board and its firmware, and worked with the team on the mission software and route algorithms. Built for TÜBİTAK 2204-A (1st in Ankara region, 2nd in Turkey, 2024); for the EFES-2026 defense technologies competition (Dokuz Eylül University) I revised it as TOLGA, changing the methods and software behind the route algorithms to make them more accurate.",
-        tr: "GPS, GNSS ve RF kullanmadan yalnızca kamera ve yapay zekâ ile seyrüsefer yapan, elektronik harpten etkilenmeyen tam otonom İHA. Uçuş kontrol kartını ve yazılımını ben tasarladım; görev yazılımı ve rota algoritmalarında takımla birlikte çalıştım. TÜBİTAK 2204-A için geliştirildi (2024, Ankara Bölge 1.'si ve Türkiye 2.'si); EFES-2026 Savunma Teknolojileri Yarışması (Dokuz Eylül Üniversitesi) için TOLGA adıyla revize ederek rota algoritmalarındaki yöntemleri ve yazılımları daha iyi sonuç verecek şekilde değiştirdim.",
+        en: "Fully autonomous UAV that navigates with camera and AI alone — no GPS, GNSS or RF. I designed the flight controller board and firmware, and worked on the mission software and route algorithms. TÜBİTAK 2204-A: 1st in Ankara, 2nd in Turkey (2024); revised for EFES-2026.",
+        tr: "GPS, GNSS ve RF olmadan yalnızca kamera ve yapay zekâ ile seyrüsefer yapan tam otonom İHA. Uçuş kontrol kartını ve yazılımını tasarladım; görev yazılımı ve rota algoritmalarında çalıştım. TÜBİTAK 2204-A Ankara 1.'si, Türkiye 2.'si (2024); EFES-2026 için revize edildi.",
       },
       image: "src/mission_planner.png",
-      tags: ["ESP32", "EasyEDA", "C++", "OpenCV", "YOLO", "Jetson AGX Xavier", "Isaac Sim"],
+      tags: ["ESP32", "OpenCV", "YOLO", "Jetson AGX Xavier", "Isaac Sim"],
       links: [
         { label: { en: "Test video", tr: "Test videosu" }, url: "https://youtu.be/Yv0EbvH2kHQ" },
         { label: { en: "Pre-flight test", tr: "Uçuş öncesi test" }, url: "https://www.youtube.com/watch?v=t9N1vGA8gYg" },
@@ -56,11 +56,11 @@ window.SITE = {
     },
     {
       title: { en: "THE GACA — Efficiency Challenge EV", tr: "THE GACA — Efficiency Challenge elektrikli aracı" },
-      role: { en: "Electronics captain · embedded software · driver", tr: "Elektronik kaptanı · gömülü yazılım · pilot" },
+      role: { en: "Electronics & power distribution · embedded software · telemetry · driver", tr: "Elektronik altyapı ve güç dağıtımı · gömülü yazılım · telemetri · pilot" },
       start: "2022-01",
       description: {
-        en: "I built the vehicle's embedded software, its PCBs and overall electronics, and its telemetry system, with a Teensy 4.1 and an ESP32 working together. I was also the team's driver in 2023, 2025 and 2026. Four-time finalist with four special awards.",
-        tr: "Aracın gömülü yazılımını, PCB'lerini ve genel elektroniğini, telemetri sistemini yaptım; Teensy 4.1 ve ESP32 bir arada çalışıyor. 2023, 2025 ve 2026'da takımın pilotuydum. 4 kez finalist, 4 özel ödül.",
+        en: "I built the vehicle's electronics infrastructure — power distribution, wiring harness and PCBs — plus its embedded software and telemetry system, with a Teensy 4.1 and an ESP32 working together. I was also the team's driver in 2023, 2025 and 2026. Four-time finalist with four special awards.",
+        tr: "Aracın elektronik altyapısını (güç dağıtımı, tesisat, PCB'ler), gömülü yazılımını ve telemetri sistemini yaptım; Teensy 4.1 ve ESP32 bir arada çalışıyor. 2023, 2025 ve 2026'da takımın pilotuydum. 4 kez finalist, 4 özel ödül.",
       },
       image: "src/gacakart.jpg",
       tags: ["Teensy 4.1", "ESP32", "PCB", { en: "Telemetry", tr: "Telemetri" }],
@@ -87,14 +87,14 @@ window.SITE = {
       tags: ["B.A.T.M.A.N.", "MAVLink", "Pixhawk", "Raspberry Pi 5", "ROS 2"],
     },
     {
-      title: { en: "ARTEK GUIDO — Robotics in Industry", tr: "ARTEK GUIDO — Sanayide Robotik" },
-      role: { en: "Embedded software (STM32)", tr: "Gömülü yazılım (STM32)" },
+      title: { en: "ARTEK GUIDO — Robotics in Industry", tr: "ARTEK GUIDO — Sanayide Robotik Uygulamalar" },
+      role: { en: "Embedded software (STM32) · electronics", tr: "Gömülü yazılım (STM32) · elektronik altyapı" },
       start: "2025-09", end: "2026-09",
       description: {
-        en: "Industrial robotics team. I wrote the embedded software on STM32. TEKNOFEST 2026 Robotics in Industry finalist.",
-        tr: "Endüstriyel robotik takımı. STM32 ile gömülü yazılımı yazdım. TEKNOFEST 2026 Sanayide Robotik Uygulamalar finalisti.",
+        en: "Industrial robotics team. I built the STM32 embedded software and the robot's electronics infrastructure. TEKNOFEST 2026 Robotics in Industry finalist.",
+        tr: "Endüstriyel robotik takımı. STM32 ile gömülü yazılımı ve robotun elektronik altyapısını yaptım. TEKNOFEST 2026 Sanayide Robotik Uygulamalar finalisti.",
       },
-      tags: ["STM32", { en: "Embedded C", tr: "Gömülü C" }],
+      tags: ["STM32", { en: "Embedded C", tr: "Gömülü C" }, { en: "Electronics", tr: "Elektronik" }],
     },
     {
       title: "allwrap",
@@ -118,9 +118,9 @@ window.SITE = {
   // names: aynı ekibin farklı yarışmalardaki adları (başarılardaki team alanı bunlardan biri olabilir)
   // logo: src/ içindeki görsel (yoksa baş harfler gösterilir)
   teams: [
-    { name: "THE GACA", names: ["THE GACA", "O GACA"], display: "THE GACA / O GACA", logo: "src/gaca_logo.jpg", start: "2022-01", period: "2022 –", role: { en: "Electronics captain · driver", tr: "Elektronik kaptanı · pilot" }, current: true },
+    { name: "THE GACA", names: ["THE GACA", "O GACA"], display: "THE GACA / O GACA", logo: "src/gaca_logo.jpg", start: "2022-01", period: "2022 –", role: { en: "Electronics & embedded software · driver", tr: "Elektronik altyapı ve gömülü yazılım · pilot" }, current: true },
     { name: "SUBÜ EBABİL", logo: "src/ebabil_logo.png", start: "2025-09", end: "2026-09", period: "2025 – 2026", role: { en: "Embedded Linux, mesh networking & avionics", tr: "Gömülü Linux, mesh ağ ve aviyonik" } },
-    { name: "ARTEK GUIDO", logo: "src/artek_logo.jpg", start: "2025-09", end: "2026-09", period: "2025 – 2026", role: { en: "Embedded software (STM32)", tr: "Gömülü yazılım (STM32)" } },
+    { name: "ARTEK GUIDO", logo: "src/artek_logo.jpg", start: "2025-09", end: "2026-09", period: "2025 – 2026", role: { en: "Embedded software (STM32) · electronics", tr: "Gömülü yazılım (STM32) · elektronik altyapı" } },
   ],
 
   // Eskiden yeniye sıralı; yeni başarıyı en alta ekle.
