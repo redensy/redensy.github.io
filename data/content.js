@@ -29,8 +29,8 @@ window.SITE = {
   ],
 
   about: {
-    en: "I'm Ömer, an Electrical & Electronics Engineering student at Sakarya University of Applied Sciences, originally from Zonguldak. I've been on TEKNOFEST teams since 2022, working on electric vehicles, autonomous cars and UAVs, mostly on the electronics and embedded side. Outside of competitions I work on my own hardware and software projects.",
-    tr: "Ben Ömer; Zonguldaklıyım, Sakarya Uygulamalı Bilimler Üniversitesi'nde Elektrik-Elektronik Mühendisliği okuyorum. 2022'den beri TEKNOFEST takımlarında elektrikli araçlar, otonom araçlar ve İHA'lar üzerinde, çoğunlukla elektronik ve gömülü sistemler tarafında çalışıyorum. Yarışmalar dışında da kendi donanım ve yazılım projelerimi geliştiriyorum.",
+    en: "I'm Ömer, an Electrical & Electronics Engineering student at Sakarya University of Applied Sciences, originally from Zonguldak. From 2022 to 2026 I competed on TEKNOFEST teams, working on electric vehicles, autonomous cars and UAVs, mostly on the electronics and embedded side. Outside of competitions I work on my own hardware and software projects.",
+    tr: "Ben Ömer; Zonguldaklıyım, Sakarya Uygulamalı Bilimler Üniversitesi'nde Elektrik-Elektronik Mühendisliği okuyorum. 2022–2026 yılları arasında TEKNOFEST takımlarında elektrikli araçlar, otonom araçlar ve İHA'lar üzerinde, çoğunlukla elektronik ve gömülü sistemler tarafında çalıştım. Yarışmalar dışında da kendi donanım ve yazılım projelerimi geliştiriyorum.",
   },
 
   projects: [
@@ -267,8 +267,8 @@ window.SITE = {
   // Sadece CV'de (cv.html) kullanılır
   cv: {
     summary: {
-      en: "Electrical & Electronics Engineering student focused on embedded systems, PCB design and autonomous vehicles. On TEKNOFEST teams since 2022 — electric vehicles, autonomous cars and UAVs — building the electronics and embedded software.",
-      tr: "Gömülü sistemler, PCB tasarımı ve otonom araçlara odaklanan Elektrik-Elektronik Mühendisliği öğrencisi. 2022'den beri TEKNOFEST takımlarında elektrikli araç, otonom araç ve İHA projelerinin elektroniğini ve gömülü yazılımını geliştiriyorum.",
+      en: "Electrical & Electronics Engineering student focused on embedded systems, PCB design and autonomous vehicles. Competed on TEKNOFEST teams from 2022 to 2026 — electric vehicles, autonomous cars and UAVs — building the electronics and embedded software.",
+      tr: "Gömülü sistemler, PCB tasarımı ve otonom araçlara odaklanan Elektrik-Elektronik Mühendisliği öğrencisi. 2022–2026 yılları arasında TEKNOFEST takımlarında elektrikli araç, otonom araç ve İHA projelerinin elektroniğini ve gömülü yazılımını geliştirdim.",
     },
     education: [
       { period: "2025 –", title: { en: "B.Sc. Electrical & Electronics Engineering", tr: "Elektrik-Elektronik Mühendisliği (Lisans)" }, place: { en: "Sakarya University of Applied Sciences", tr: "Sakarya Uygulamalı Bilimler Üniversitesi" } },

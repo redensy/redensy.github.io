@@ -272,14 +272,14 @@
       en: { vPortfolio: "Portfolio", vProfile: "Profile", engineer: "Student", tInfo: "Info", tTeams: "Teams", tProjects: "Projects", tAchievements: "Achievements",
             about: "About", skills: "Skills", contact: "Contact", licenses: "Certifications & licenses", currentTeam: "Current teams", uni: "University", field: "Field",
             teamStats: () => "Team stats", timeline: () => "Timeline", breakdown: () => "Team history",
-            teamsN: "Teams", comps: "Competitions", yearsSince: (y) => `Years competing (since ${y})`, sTeams: "Teams", sAll: "Teams + projects",
+            teamsN: "Teams", comps: "Competitions", yearsSince: (y, e) => e ? `Years competing (${y}–${e})` : `Years competing (since ${y})`, sTeams: "Teams", sAll: "Teams + projects",
             period: "Time period", team: "Team", role: "Role", trophies: "Awards", project: "Project", desc: "Description",
             place: "Result", event: "Event", year: "Year", finalist: "FINALIST", award: "AWARD", present: "Present", cert: "Certificate", certs: "Certificates",
             finals: "TEKNOFEST finals", awards: "awards", lTeam: "Team", lProj: "Project", lAward: "Award", lFinal: "Final", today: "Today", other: "Other", allYears: "All years", finalWeek: "Final week", projectWord: "project", scrollHint: "← swipe to see all years →" },
       tr: { vPortfolio: "Portfolyo", vProfile: "Profil", engineer: "Öğrenci", tInfo: "Genel", tTeams: "Takımlar", tProjects: "Projeler", tAchievements: "Başarılar",
             about: "Hakkımda", skills: "Yetenekler", contact: "İletişim", licenses: "Sertifikalar ve lisanslar", currentTeam: "Mevcut takımlar", uni: "Üniversite", field: "Alan",
             teamStats: () => "Takım istatistikleri", timeline: () => "Zaman çizelgesi", breakdown: () => "Takım geçmişi",
-            teamsN: "Takım", comps: "Farklı yarışma", yearsSince: (y) => `Yıldır yarışıyor (${y}'den beri)`, sTeams: "Takımlar", sAll: "Takımlar + projeler",
+            teamsN: "Takım", comps: "Farklı yarışma", yearsSince: (y, e) => e ? `Yıl yarıştı (${y}–${e})` : `Yıldır yarışıyor (${y}'den beri)`, sTeams: "Takımlar", sAll: "Takımlar + projeler",
             period: "Dönem", team: "Takım", role: "Rol", trophies: "Ödüller", project: "Proje", desc: "Açıklama",
             place: "Derece", event: "Yarışma", year: "Yıl", finalist: "FİNALİST", award: "ÖDÜL", present: "Bugün", cert: "Sertifika", certs: "Sertifikalar",
             finals: "TEKNOFEST finali", awards: "ödül", lTeam: "Takım", lProj: "Proje", lAward: "Ödül", lFinal: "Final", today: "Bugün", other: "Diğer", allYears: "Tüm yıllar", finalWeek: "Final haftası", projectWord: "proje", scrollHint: "← tüm yılları görmek için kaydır →" },
@@ -342,7 +342,8 @@
       $("team-stats-title").textContent = L.teamStats(S.name.split(" ")[0]);
       const comps = new Set(S.achievements.map((a) => a.series || a.project || a.title.en)).size;
       const sinceY = Math.min(...teams.map((x) => +x.start.slice(0, 4)));
-      $("teamstats").innerHTML = [[teams.length, L.teamsN], [comps, L.comps], [NOW.getFullYear() - sinceY + 1, L.yearsSince(sinceY)]]
+      const endY = teams.every((x) => x.end) ? Math.max(...teams.map((x) => +x.end.slice(0, 4))) : 0;
+      $("teamstats").innerHTML = [[teams.length, L.teamsN], [comps, L.comps], [(endY || NOW.getFullYear()) - sinceY + 1, L.yearsSince(sinceY, endY)]]
         .map(([v, k]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
 
       $("breakdown-title").textContent = L.breakdown(S.name.split(" ")[0]);
