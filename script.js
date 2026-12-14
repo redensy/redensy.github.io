@@ -1,6 +1,6 @@
 const UI = {
-  en: { projects: "Projects", achievements: "Achievements", about: "About", interests: "Interests", skills: "Skills", contact: "Contact", sheet: "ENGINEERING PORTFOLIO", cert: "Certificate", certs: "Certificates", hFinals: "TEKNOFEST finals", hAwards: "awards & rankings", vPortfolio: "Portfolio", vProfile: "Profile" },
-  tr: { projects: "Projeler", achievements: "Başarılar", about: "Hakkımda", interests: "İlgi Alanları", skills: "Yetenekler", contact: "İletişim", sheet: "MÜHENDİSLİK PORTFOLYOSU", cert: "Sertifika", certs: "Sertifikalar", hFinals: "TEKNOFEST finali", hAwards: "ödül ve derece", vPortfolio: "Portfolyo", vProfile: "Profil" },
+  en: { projects: "Projects", achievements: "Achievements", about: "About", interests: "Interests", skills: "Skills", contact: "Contact", sheet: "ENGINEERING PORTFOLIO", cert: "Certificate", certs: "Certificates", hFinals: "TEKNOFEST finals", toProfile: "Timeline & team history — profile view", hAwards: "awards & rankings", vPortfolio: "Portfolio", vProfile: "Profile" },
+  tr: { projects: "Projeler", achievements: "Başarılar", about: "Hakkımda", interests: "İlgi Alanları", skills: "Yetenekler", contact: "İletişim", sheet: "MÜHENDİSLİK PORTFOLYOSU", cert: "Sertifika", certs: "Sertifikalar", hFinals: "TEKNOFEST finali", toProfile: "Zaman çizelgesi ve takım geçmişi — profil görünümü", hAwards: "ödül ve derece", vPortfolio: "Portfolyo", vProfile: "Profil" },
 };
 
 const S = window.SITE;

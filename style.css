@@ -111,6 +111,9 @@ h3 { font: 12px var(--mono); color: var(--dim); text-transform: uppercase; lette
 .awards .certs a { color: var(--amber); text-decoration: none; }
 .awards .certs a:hover { text-decoration: underline; }
 
+.more { display: inline-block; margin-top: 18px; font: 13px var(--mono); color: var(--amber); text-decoration: none; border-bottom: 1px solid var(--amber-dim); padding-bottom: 2px; }
+.more:hover { border-color: var(--amber); }
+
 /* hakkımda */
 .lead { font-size: 17px; max-width: 68ch; margin: 0 0 36px; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
