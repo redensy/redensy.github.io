@@ -340,7 +340,7 @@
 
       $("project-rows").innerHTML = [...S.projects].sort((a, b) => (b.start || "").localeCompare(a.start || "")).map((p) => `
         <tr><td class="y">${p.start ? `${fmt(p.start)} –<br>${fmt(p.end)}` : ""}</td>
-        <td><div class="ev">${esc(t(p.title))}</div><div class="tags">${(p.tags || []).map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+        <td><div class="ev">${esc(t(p.title))}</div>${p.subtitle ? `<div class="sub">${esc(t(p.subtitle))}</div>` : ""}${p.role ? `<div class="sub">${esc(t(p.role))}</div>` : ""}<div class="tags">${(p.tags || []).map((x) => `<span>${esc(x)}</span>`).join("")}</div>
           ${p.links ? `<div class="plinks">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))} ↗</a>`).join("")}</div>` : ""}</td>
         <td class="hide-sm">${esc(t(p.description))}</td></tr>`).join("");
 

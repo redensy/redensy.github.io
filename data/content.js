@@ -35,17 +35,19 @@ window.SITE = {
   projects: [
     {
       title: { en: "TOLGA — GPS-independent autonomous UAV", tr: "TOLGA — GPS'ten bağımsız otonom İHA" },
+      subtitle: "Tam Otonom Lokalizasyon ve Güdüm Altyapısı",
+      role: { en: "Flight controller board & firmware · mission software · route algorithms", tr: "Uçuş kontrol kartı ve yazılımı · görev yazılımı · rota algoritmaları" },
       start: "2023-09",
       // Zaman çizelgesinde sürekli çubuk yerine sadece bu dönemler gösterilir
       events: [
         { label: "DEÜ EFES-2026", from: "2026-05-16", to: "2026-05-21" },
       ],
       description: {
-        en: "A fully autonomous UAV that navigates only with its camera and AI — no GPS, GNSS or RF links — so electronic warfare can't stop it. It runs on a custom ESP32-based flight controller board with our own flight control software, and mission control software on an NVIDIA Jetson AGX Xavier. The route is computed depending on the terrain: line tracking along roads and streams, object detection over distinctive landmarks and for the final target, and ORB feature matching to correct drift. Built for TÜBİTAK 2204-A (1st in Ankara region, 2nd in Turkey, 2024); TOLGA (Tam Otonom Lokalizasyon ve Güdüm Altyapısı — Fully Autonomous Localization and Guidance Infrastructure) is the version revised for DEÜ EFES-2026.",
-        tr: "GPS, GNSS ve RF bağlantısı kullanmadan yalnızca kamera ve yapay zekâ ile seyrüsefer yapan, elektronik harpten etkilenmeyen tam otonom İHA. ESP32 tabanlı özgün uçuş kontrol kartı ve kendi uçuş kontrol yazılımımızla uçuyor; görev kontrol yazılımı NVIDIA Jetson AGX Xavier üzerinde çalışıyor. Rota araziye göre belirleniyor: yol ve derelerde çizgi takibi, ayırt edici yapılarda ve görev sonu hedefte nesne tespiti, savrulmayı düzeltmek için ORB eşleştirmesi. TÜBİTAK 2204-A için geliştirildi (2024, Ankara Bölge 1.'si ve Türkiye 2.'si); TOLGA (Tam Otonom Lokalizasyon ve Güdüm Altyapısı), DEÜ EFES-2026 için revize edilmiş hali.",
+        en: "A fully autonomous UAV that navigates with only its camera and AI — no GPS, GNSS or RF — so it keeps working under electronic warfare. I designed the flight controller board and its firmware, and worked with the team on the mission software and route algorithms. Built for TÜBİTAK 2204-A (1st in Ankara region, 2nd in Turkey, 2024); for DEÜ EFES-2026 I revised it as TOLGA, changing the methods and software behind the route algorithms to make them more accurate.",
+        tr: "GPS, GNSS ve RF kullanmadan yalnızca kamera ve yapay zekâ ile seyrüsefer yapan, elektronik harpten etkilenmeyen tam otonom İHA. Uçuş kontrol kartını ve yazılımını ben tasarladım; görev yazılımı ve rota algoritmalarında takımla birlikte çalıştım. TÜBİTAK 2204-A için geliştirildi (2024, Ankara Bölge 1.'si ve Türkiye 2.'si); DEÜ EFES-2026 için TOLGA adıyla revize ederek rota algoritmalarındaki yöntemleri ve yazılımları daha iyi sonuç verecek şekilde değiştirdim.",
       },
       image: "src/mission_planner.png",
-      tags: ["ESP32", "C++", "OpenCV", "YOLO", "ORB", "Jetson AGX Xavier", "Isaac Sim", "EasyEDA"],
+      tags: ["ESP32", "EasyEDA", "C++", "OpenCV", "YOLO", "Jetson AGX Xavier", "Isaac Sim"],
       links: [
         { label: { en: "Test video", tr: "Test videosu" }, url: "https://youtu.be/Yv0EbvH2kHQ" },
         { label: { en: "Pre-flight test", tr: "Uçuş öncesi test" }, url: "https://www.youtube.com/watch?v=t9N1vGA8gYg" },

@@ -71,6 +71,7 @@ main { max-width: 880px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
 .highlights div:last-child { border-right: 0; }
 .highlights b { display: block; font: 600 26px var(--mono); color: var(--amber); line-height: 1.2; }
 .highlights span { font-size: 14px; }
+.p-sub { margin: -6px 0 10px; font-size: 13px; font-style: italic; color: var(--dim); }
 .p-meta { margin: -4px 0 10px; font: 12px/1.5 var(--mono); color: var(--dim); }
 .p-meta span { display: block; }
 .p-meta span:first-child { color: var(--amber); }

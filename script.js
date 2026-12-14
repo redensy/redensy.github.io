@@ -45,6 +45,7 @@ function render() {
       <div class="p-body">
         <span class="p-id">P${String(i + 1).padStart(2, "0")}</span>
         <h4>${esc(t(p.title))}</h4>
+        ${p.subtitle ? `<div class="p-sub">${esc(t(p.subtitle))}</div>` : ""}
         ${p.start || p.role ? `<div class="p-meta">${p.start ? `<span>${esc(yr(p))}</span>` : ""}${p.role ? `<span>${esc(t(p.role))}</span>` : ""}</div>` : ""}
         <p>${esc(t(p.description))}</p>
         <div class="tags">${(p.tags || []).map((x) => `<span>${esc(x)}</span>`).join("")}</div>
