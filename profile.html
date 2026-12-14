@@ -50,7 +50,9 @@
     /* oyuncu kartı */
     .player { display: grid; grid-template-columns: 160px 1fr; overflow: hidden; }
     .pic { background: linear-gradient(170deg, #2f4f66, #1b2430); position: relative; display: grid; place-items: center; min-height: 190px; }
-    .pic img { width: 96px; }
+    .pic { overflow: hidden; }
+    .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .pic .tagp { z-index: 1; }
     .pic .tagp { position: absolute; top: 0; left: 0; background: var(--panel2); font-size: 12px; padding: 2px 8px; border-bottom-right-radius: 4px; }
     .info { padding: 16px 20px; }
     .nick { margin: 0; color: var(--head); font-size: 32px; line-height: 1.1; font-weight: 700; }
@@ -165,7 +167,7 @@
       #p-teams td { padding: 2px 0; border: 0; }
       #p-teams td.hide-sm { display: block; color: var(--dim); font-size: 13px; }
       .player { grid-template-columns: 1fr; }
-      .pic { min-height: 110px; }
+      .pic { min-height: 0; width: 120px; height: 150px; margin: 18px 0 0 20px; border-radius: 4px; }
       .hide-sm { display: none; }
       .skills div { grid-template-columns: 1fr; gap: 0; }
       .tabs button { flex: none; padding: 12px 14px; }
@@ -188,7 +190,7 @@
 
   <main>
     <section class="box player">
-      <div class="pic"><span class="tagp" data-i18n="engineer"></span><img src="src/redensy_logo.png" alt=""></div>
+      <div class="pic"><span class="tagp" data-i18n="engineer"></span><img src="src/profile_photo.webp" alt="Ömer Elikalfa"></div>
       <div class="info">
         <h1 class="nick" id="nick"></h1>
         <p class="real"><img class="flag" src="src/flags/tr.svg" alt="Türkiye" title="Türkiye"><span id="real"></span></p>
