@@ -57,7 +57,7 @@ window.SITE = {
     {
       title: { en: "THE GACA — Efficiency Challenge EV", tr: "THE GACA — Efficiency Challenge elektrikli aracı" },
       role: { en: "Electronics & power distribution · embedded software · telemetry · driver", tr: "Elektronik altyapı ve güç dağıtımı · gömülü yazılım · telemetri · pilot" },
-      start: "2022-01",
+      start: "2022-01", end: "2026-09",
       description: {
         en: "I built the vehicle's electronics infrastructure — power distribution, wiring harness and PCBs — plus its embedded software and telemetry system, with a Teensy 4.1 and an ESP32 working together. I was also the team's driver in 2023, 2025 and 2026. Four-time finalist with four special awards.",
         tr: "Aracın elektronik altyapısını (güç dağıtımı, tesisat, PCB'ler), gömülü yazılımını ve telemetri sistemini yaptım; Teensy 4.1 ve ESP32 bir arada çalışıyor. 2023, 2025 ve 2026'da takımın pilotuydum. 4 kez finalist, 4 özel ödül.",
@@ -118,7 +118,7 @@ window.SITE = {
   // names: aynı ekibin farklı yarışmalardaki adları (başarılardaki team alanı bunlardan biri olabilir)
   // logo: src/ içindeki görsel (yoksa baş harfler gösterilir)
   teams: [
-    { name: "THE GACA", names: ["THE GACA", "O GACA"], display: "THE GACA / O GACA", logo: "src/gaca_logo.jpg", start: "2022-01", period: "2022 –", role: { en: "Electronics & embedded software · driver", tr: "Elektronik altyapı ve gömülü yazılım · pilot" }, current: true },
+    { name: "THE GACA", names: ["THE GACA", "O GACA"], display: "THE GACA / O GACA", logo: "src/gaca_logo.jpg", start: "2022-01", end: "2026-09", period: "2022 – 2026", role: { en: "Electronics & embedded software · driver", tr: "Elektronik altyapı ve gömülü yazılım · pilot" } },
     { name: "SUBÜ EBABİL", logo: "src/ebabil_logo.png", start: "2025-09", end: "2026-09", period: "2025 – 2026", role: { en: "Embedded Linux, mesh networking & avionics", tr: "Gömülü Linux, mesh ağ ve aviyonik" } },
     { name: "ARTEK GUIDO", logo: "src/artek_logo.jpg", start: "2025-09", end: "2026-09", period: "2025 – 2026", role: { en: "Embedded software (STM32) · electronics", tr: "Gömülü yazılım (STM32) · elektronik altyapı" } },
   ],

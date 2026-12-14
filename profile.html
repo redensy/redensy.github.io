@@ -325,10 +325,10 @@
       $("about").textContent = t(S.about);
       $("footer").textContent = t(S.footer);
       const teams = S.teams || [];
-      const current = teams.filter((x) => !x.end);
+      const open = teams.filter((x) => !x.end), current = open.length ? open : teams;
       const uni = S.facts[0];
       $("rows").innerHTML = `
-        <div><dt>${L.currentTeam}</dt><dd>${current.map((x) => `${logo(x)}${esc(x.display || x.name)}`).join("&nbsp;&nbsp;")}</dd></div>
+        <div><dt>${open.length ? L.currentTeam : L.tTeams}</dt><dd>${current.map((x) => `${logo(x)}${esc(x.display || x.name)}`).join("&nbsp;&nbsp;")}</dd></div>
         <div><dt>${L.uni}</dt><dd>${esc(t(uni.value))}</dd></div>
         <div><dt>${L.field}</dt><dd>${esc(t(S.role) + studyYear())}</dd></div>`;
 
